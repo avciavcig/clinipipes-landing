@@ -2,9 +2,18 @@
 
 | Sürüm | Portal eşlemesi | Özet |
 |-------|-----------------|------|
+| **v3.1** | Clinic-Portal V5.0 | Paketler Flow / Stream / River; sayfada fiyat yok (aylık $69'dan başlayan), sepet kaldırıldı |
 | **v3.0** | Clinic-Portal V5.0 | Yeni arayüz tanıtımı, içerik baştan yazıldı, portal görsel diliyle hizalı tasarım |
 | **v2.3** | Clinic-Portal V4.1.1 | V4.1.1 senkron: dayanıklılık pazarlama, admin portal sürüm probe |
 | **v2.2** | V4.1.0 | Fiyat/kurulum platform-sync, demo capture |
+
+## v3.1 — Paketler: Flow / Stream / River (Aralık 2026)
+
+- Fiyat bölümü yeniden yazıldı: Flow, Stream (en çok tercih edilen), River; özellikler portal `lib/plans.js` ile eşlendi
+- Sayfada rakamsal fiyat yok; yalnızca "aylık $69'dan başlayan fiyatlar" + KDV notu
+- Tanıtım şeridi, üstü çizili liste fiyatları, sepet butonu ve kurulum fiyatı kaldırıldı; tüm plan butonları 14 günlük denemeye (River) gider
+- `cart.js`: `loadPrices()` boş; deneme formu özetinde fiyat yerine "River · 14 gün ücretsiz"
+- Özellik kartlarına STREAM+ / RIVER etiketleri
 
 ## v3.0 — CliniPipes 5.0 tanıtımı (Aralık 2026)
 

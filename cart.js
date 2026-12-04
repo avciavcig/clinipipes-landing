@@ -144,14 +144,21 @@ function openCheckout() {
   var keys = Object.keys(cart).filter(function (k) { return cart[k]; });
   if (!keys.length) return;
   var rows = '', subtotal = 0;
+  if (trialMode) {
+    rows = '<div class="row"><span>' + t('CliniPipes River · 14 gün ücretsiz deneme', 'CliniPipes River · 14-day free trial') + '</span><span>' + t('Ücretsiz', 'Free') + '</span></div>'
+      + '<div class="row tot"><span>' + t('Kredi kartı gerekmez', 'No credit card required') + '</span><span></span></div>';
+    keys = [];
+  }
   keys.forEach(function (k) {
     var L = lineFor(k);
     subtotal += L.price;
     rows += '<div class="row"><span>' + L.name + '</span><span>' + eur(L.price) + '</span></div>';
   });
   var bundle = (cart.starter || cart.pro) && cart.setup ? BUNDLE : 0;
-  if (bundle) rows += '<div class="row" style="color:var(--g)"><span>' + t('Paket indirimi', 'Bundle') + '</span><span>−' + eur(bundle) + '</span></div>';
-  rows += '<div class="row tot"><span>' + t('Toplam', 'Total') + '</span><span>' + eur(subtotal - bundle) + '</span></div>';
+  if (!trialMode) {
+    if (bundle) rows += '<div class="row" style="color:var(--g)"><span>' + t('Paket indirimi', 'Bundle') + '</span><span>−' + eur(bundle) + '</span></div>';
+    rows += '<div class="row tot"><span>' + t('Toplam', 'Total') + '</span><span>' + eur(subtotal - bundle) + '</span></div>';
+  }
   document.getElementById('coSummary').innerHTML = rows;
   document.getElementById('coAgree').checked = false;
   document.getElementById('coPreInfo').checked = false;
@@ -485,25 +492,8 @@ function refreshIntroductoryUi(content) {
 var PORTAL_PRICING_URL = 'https://app.clinipipes.com/api/pricing';
 
 function loadPrices() {
-  fetch('/content.json').then(function (r) { return r.json(); }).then(function (c) {
-    if (!c) return;
-    applyPricing(c);
-    /* v3.0 (CliniPipes 5.0 tanıtımı): sayfa metinleri ve demo görselleri index.html'de.
-       content.json içindeki eski 'landing' / 'demo' metinleri artık sayfayı ezmez. */
-    refreshIntroductoryUi(c);
-    // Override with live pricing from portal
-    fetch(PORTAL_PRICING_URL).then(function (r) { return r.json(); }).then(function (p) {
-      if (!p || !p.starter || !p.pro) return;
-      PRICES.starter.monthly = p.starter.monthly;
-      PRICES.starter.yearly = p.starter.yearly;
-      PRICES.pro.monthly = p.pro.monthly;
-      PRICES.pro.yearly = p.pro.yearly;
-      paintCard('Starter', p.starter.listMonthly, p.starter.monthly,
-        p.starter.yearly, p.starter.yearly, true);
-      paintCard('Pro', p.pro.listMonthly, p.pro.monthly,
-        p.pro.yearly, p.pro.yearly, true);
-    }).catch(function () {});
-  }).catch(function () {});
+  /* v3.1: Landing fiyat göstermez ("aylık $69'dan başlayan fiyatlar").
+     Paketler (Flow / Stream / River) ve TL fiyatları portalda; satın alma uygulama içinden yapılır. */
 }
 
 function loadDemoData() {

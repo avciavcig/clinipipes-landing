@@ -244,6 +244,16 @@ nav.cp-nav{position:sticky;top:0;z-index:50;background:rgba(245,247,250,.86);bac
 .f p{font-size:.9rem;line-height:1.6;color:var(--muted)}
 .tag-pro{position:absolute;top:20px;right:20px;font-size:.66rem;font-weight:700;letter-spacing:.05em;background:var(--navy);color:var(--mint);border-radius:999px;padding:4px 8px}
 .tag-beta{background:#FFF7ED;color:#C2410C}
+.tag-st{background:var(--g-dim);color:var(--g2)}
+.from-price{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px;margin:4px 0 14px;font-size:1rem;color:#334155}
+.from-price b{font:700 1.7rem 'Space Grotesk',sans-serif;color:var(--g)}
+.p-kicker{font-size:.78rem;font-weight:600;color:var(--g);margin-bottom:6px}
+.p-card.hot .p-kicker{color:var(--mint)}
+.plan5 .p-desc{min-height:2.6em}
+.extra-row{display:grid;grid-template-columns:1fr 1fr auto;gap:22px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:14px}
+.extra-row b{display:block;font-size:.95rem;color:var(--text);margin-bottom:3px}
+.extra-row span{font-size:.86rem;color:var(--muted);line-height:1.5}
+@media(max-width:720px){.extra-row{grid-template-columns:1fr}}
 
 /* SECURITY */
 .sec5 .grid2{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
@@ -344,7 +354,6 @@ footer>p{font-size:.75rem;color:#94A3B8}
 </style>
 </head>
 <body>
-<div class="introductory-strip" id="introductoryStrip" style="display:none">Tanıtım fiyatı geçerli</div>
 
 <!-- NAV -->
 <nav class="cp-nav">
@@ -376,7 +385,7 @@ footer>p{font-size:.75rem;color:#94A3B8}
         <button type="button" class="btn btn-teal" onclick="startTrial()" data-tr="14 gün ücretsiz deneyin →" data-en="Try free for 14 days →">14 gün ücretsiz deneyin →</button>
         <a href="#yeni-arayuz" class="btn btn-line" data-tr="Yeni arayüzü görün ↓" data-en="See the new interface ↓">Yeni arayüzü görün ↓</a>
       </div>
-      <div class="note" data-tr="Pro planın tamamı açık · kredi kartı gerekmez" data-en="Full Pro plan unlocked · no credit card required">Pro planın tamamı açık · kredi kartı gerekmez</div>
+      <div class="note" data-tr="River paketinin tamamı açık · kredi kartı gerekmez" data-en="Full River plan unlocked · no credit card required">River paketinin tamamı açık · kredi kartı gerekmez</div>
       <div class="trust">
         <span><b>TR · EN</b><span data-tr="uygulama dili" data-en="app language">uygulama dili</span></span>
         <span><b>EN · TR · DE</b><span data-tr="hasta formu" data-en="patient form">hasta formu</span></span>
@@ -406,7 +415,7 @@ footer>p{font-size:.75rem;color:#94A3B8}
       <div class="q dark">
         <div class="k" data-tr="Hangi reklam gerçekten kapora getiriyor?" data-en="Which ad actually brings deposits?">Hangi reklam gerçekten kapora getiriyor?</div>
         <p data-tr="Harcama → lead → teklif → kapora zinciri kampanya bazında izlenir. Kapora başına maliyet ve reklamın geri dönüşü otomatik hesaplanır." data-en="Spend → lead → proposal → deposit is tracked per campaign. Cost per deposit and return on ad spend are calculated automatically.">Harcama → lead → teklif → kapora zinciri kampanya bazında izlenir. Kapora başına maliyet ve reklamın geri dönüşü otomatik hesaplanır.</p>
-        <span class="where" data-tr="Para akışı" data-en="Money flow">Para akışı</span>
+        <span class="where" data-tr="Para akışı · River" data-en="Money flow · River">Para akışı · River</span>
       </div>
       <div class="q">
         <div class="k" data-tr="Şu an hangi hasta bekliyor, kimde?" data-en="Which patient is waiting right now — and on whom?">Şu an hangi hasta bekliyor, kimde?</div>
@@ -494,14 +503,14 @@ footer>p{font-size:.75rem;color:#94A3B8}
     </div>
     <div class="f-grid reveal">
       <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 13h4l2 3h4l2-3h4"/></svg></div><h3 data-tr="WhatsApp gelen kutusu" data-en="WhatsApp inbox">WhatsApp gelen kutusu</h3><p data-tr="Kliniğin WhatsApp Business numarasına gelen mesajlar hasta kartıyla eşleşir, uygulamadan yanıtlanır." data-en="Messages to the clinic's WhatsApp Business number are matched to the patient card and answered from the app.">Kliniğin WhatsApp Business numarasına gelen mesajlar hasta kartıyla eşleşir, uygulamadan yanıtlanır.</p></div>
-      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5"/></svg></div><h3 data-tr="Meta Lead Ads bağlantısı" data-en="Meta Lead Ads connection">Meta Lead Ads bağlantısı</h3><p data-tr="Kliniğin kendi Meta hesabı bağlanır; form lead'leri kampanya bilgisiyle düşer, reklam harcaması her gün aktarılır." data-en="The clinic's own Meta account is connected; form leads arrive with campaign data and ad spend syncs daily.">Kliniğin kendi Meta hesabı bağlanır; form lead'leri kampanya bilgisiyle düşer, reklam harcaması her gün aktarılır.</p></div>
-      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5c-2.5 0-4 2-3.5 5 .4 2.4 1.3 4 1.8 6.5.5 2.8 1 5.5 2.4 5.5 1.7 0 1.6-5 4.3-5s2.6 5 4.3 5c1.4 0 1.9-2.7 2.4-5.5.5-2.5 1.4-4.1 1.8-6.5.5-3-1-5-3.5-5-2 0-3 1.2-5 1.2S9 3.5 7 3.5z"/></svg></div><h3 data-tr="Diş şeması ve fiyat listesi" data-en="Dental chart and price list">Diş şeması ve fiyat listesi</h3><p data-tr="İmplant, kron, laminate, kanal, All-on-4/6. Ön teklif fiyat listesinden hesaplanır; açılış, hedef ve taban fiyat yalnızca ekipte görünür." data-en="Implants, crowns, veneers, root canals, All-on-4/6. Draft quotes come from your price list; opening, target and floor prices are visible to staff only.">İmplant, kron, laminate, kanal, All-on-4/6. Ön teklif fiyat listesinden hesaplanır; açılış, hedef ve taban fiyat yalnızca ekipte görünür.</p></div>
-      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3 data-tr="Premium tedavi teklifi" data-en="Premium treatment proposal">Premium tedavi teklifi</h3><p data-tr="Hastaya özel tedavi planı, diş şeması, ziyaret planı ve seyahat bilgisi tek belgede; PDF ya da bağlantı ile paylaşılır." data-en="Personal treatment plan, dental chart, visit plan and travel details in one document — shared as PDF or link.">Hastaya özel tedavi planı, diş şeması, ziyaret planı ve seyahat bilgisi tek belgede; PDF ya da bağlantı ile paylaşılır.</p></div>
-      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12l3 3 5-6"/></svg></div><h3 data-tr="Görevler ve hedef süreler" data-en="Tasks and target times">Görevler ve hedef süreler</h3><p data-tr="Satışçının bugünkü listesi kendiliğinden oluşur. Görüşme sonucu girilmeden temas kapanmaz; geciken adım turuncuya döner." data-en="Each salesperson's list for today builds itself. A contact can't close without an outcome; overdue steps turn orange.">Satışçının bugünkü listesi kendiliğinden oluşur. Görüşme sonucu girilmeden temas kapanmaz; geciken adım turuncuya döner.</p></div>
+      <div class="f"><span class="tag-pro tag-st">STREAM+</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5"/></svg></div><h3 data-tr="Meta Lead Ads bağlantısı" data-en="Meta Lead Ads connection">Meta Lead Ads bağlantısı</h3><p data-tr="Kliniğin kendi Meta hesabı bağlanır; form lead'leri kampanya bilgisiyle düşer, reklam harcaması her gün aktarılır." data-en="The clinic's own Meta account is connected; form leads arrive with campaign data and ad spend syncs daily.">Kliniğin kendi Meta hesabı bağlanır; form lead'leri kampanya bilgisiyle düşer, reklam harcaması her gün aktarılır.</p></div>
+      <div class="f"><span class="tag-pro tag-st">STREAM+</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5c-2.5 0-4 2-3.5 5 .4 2.4 1.3 4 1.8 6.5.5 2.8 1 5.5 2.4 5.5 1.7 0 1.6-5 4.3-5s2.6 5 4.3 5c1.4 0 1.9-2.7 2.4-5.5.5-2.5 1.4-4.1 1.8-6.5.5-3-1-5-3.5-5-2 0-3 1.2-5 1.2S9 3.5 7 3.5z"/></svg></div><h3 data-tr="Diş şeması ve fiyat listesi" data-en="Dental chart and price list">Diş şeması ve fiyat listesi</h3><p data-tr="İmplant, kron, laminate, kanal, All-on-4/6. Ön teklif fiyat listesinden hesaplanır; açılış, hedef ve taban fiyat yalnızca ekipte görünür." data-en="Implants, crowns, veneers, root canals, All-on-4/6. Draft quotes come from your price list; opening, target and floor prices are visible to staff only.">İmplant, kron, laminate, kanal, All-on-4/6. Ön teklif fiyat listesinden hesaplanır; açılış, hedef ve taban fiyat yalnızca ekipte görünür.</p></div>
+      <div class="f"><span class="tag-pro tag-st">STREAM+</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3 data-tr="Premium tedavi teklifi" data-en="Premium treatment proposal">Premium tedavi teklifi</h3><p data-tr="Hastaya özel tedavi planı, diş şeması, ziyaret planı ve seyahat bilgisi tek belgede; PDF ya da bağlantı ile paylaşılır." data-en="Personal treatment plan, dental chart, visit plan and travel details in one document — shared as PDF or link.">Hastaya özel tedavi planı, diş şeması, ziyaret planı ve seyahat bilgisi tek belgede; PDF ya da bağlantı ile paylaşılır.</p></div>
+      <div class="f"><span class="tag-pro tag-st">STREAM+</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12l3 3 5-6"/></svg></div><h3 data-tr="Görevler ve hedef süreler" data-en="Tasks and target times">Görevler ve hedef süreler</h3><p data-tr="Satışçının bugünkü listesi kendiliğinden oluşur. Görüşme sonucu girilmeden temas kapanmaz; geciken adım turuncuya döner." data-en="Each salesperson's list for today builds itself. A contact can't close without an outcome; overdue steps turn orange.">Satışçının bugünkü listesi kendiliğinden oluşur. Görüşme sonucu girilmeden temas kapanmaz; geciken adım turuncuya döner.</p></div>
       <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5L3 11l1.5-1.5 7.5 1 4.5-4.5a2 2 0 0 1 3 3L15 13.5l1 7.5L14.5 22 12 15z"/></svg></div><h3 data-tr="Seyahat ve resepsiyon" data-en="Travel and reception">Seyahat ve resepsiyon</h3><p data-tr="Geliş-dönüş tarihi, otel ve transfer tekliften otomatik oluşur. Resepsiyon günün gelişlerini, yönetim kalan tahsilatı görür." data-en="Arrival, departure, hotel and transfer are created from the proposal. Reception sees today's arrivals; management sees the balance due.">Geliş-dönüş tarihi, otel ve transfer tekliften otomatik oluşur. Resepsiyon günün gelişlerini, yönetim kalan tahsilatı görür.</p></div>
-      <div class="f"><span class="tag-pro">PRO</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></div><h3 data-tr="Ekip yönetimi" data-en="Team management">Ekip yönetimi</h3><p data-tr="Kim ne kadar iş bekletiyor, hangi hasta gecikti; ekip hareketleri, hasta aktarma ve satışçı performansı tek ekranda." data-en="Who is holding up work and which patient is overdue; team activity, patient reassignment and sales performance on one screen.">Kim ne kadar iş bekletiyor, hangi hasta gecikti; ekip hareketleri, hasta aktarma ve satışçı performansı tek ekranda.</p></div>
-      <div class="f"><span class="tag-pro">PRO</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3 data-tr="Reklam getirisi" data-en="Return on ads">Reklam getirisi</h3><p data-tr="Lead ve kapora başına maliyet, ROAS ve kampanya sıralaması. Meta otomatik; Google Ads raporu dosyayla yüklenir." data-en="Cost per lead and per deposit, ROAS and campaign ranking. Meta is automatic; Google Ads reports are uploaded as a file.">Lead ve kapora başına maliyet, ROAS ve kampanya sıralaması. Meta otomatik; Google Ads raporu dosyayla yüklenir.</p></div>
-      <div class="f"><span class="tag-pro tag-beta" data-tr="PRO · ERKEN ERİŞİM" data-en="PRO · EARLY ACCESS">PRO · ERKEN ERİŞİM</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></div><h3 data-tr="Yapay zeka ön görüşme asistanı" data-en="AI pre-consultation assistant">Yapay zeka ön görüşme asistanı</h3><p data-tr="Hastaya anamnez, fotoğraf ve geliş zamanını sorar; fiyat vermez. Özeti, ilgi düzeyini ve ön teklifi satışçıya devreder." data-en="Asks the patient for history, photos and travel dates; never quotes prices. Hands the summary, interest level and draft quote to sales.">Hastaya anamnez, fotoğraf ve geliş zamanını sorar; fiyat vermez. Özeti, ilgi düzeyini ve ön teklifi satışçıya devreder.</p></div>
+      <div class="f"><span class="tag-pro">RIVER</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></div><h3 data-tr="Ekip yönetimi" data-en="Team management">Ekip yönetimi</h3><p data-tr="Ekip hareketleri ve satışçı karşılaştırması: kim ne kadar iş bekletiyor, hangi satışçı hangi kaynaktan ne kadar satış çıkarıyor." data-en="Team activity and sales rep comparison: who is holding up work and which rep converts which source.">Ekip hareketleri ve satışçı karşılaştırması: kim ne kadar iş bekletiyor, hangi satışçı hangi kaynaktan ne kadar satış çıkarıyor.</p></div>
+      <div class="f"><span class="tag-pro">RIVER</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3 data-tr="Reklam getirisi" data-en="Return on ads">Reklam getirisi</h3><p data-tr="Para akışı: lead ve kapora başına maliyet, ROAS ve kampanya sıralaması. Meta otomatik; Google Ads raporu dosyayla yüklenir." data-en="Money flow: cost per lead and per deposit, ROAS and campaign ranking. Meta is automatic; Google Ads reports are uploaded as a file.">Para akışı: lead ve kapora başına maliyet, ROAS ve kampanya sıralaması. Meta otomatik; Google Ads raporu dosyayla yüklenir.</p></div>
+      <div class="f"><span class="tag-pro tag-beta" data-tr="RIVER · ERKEN ERİŞİM" data-en="RIVER · EARLY ACCESS">RIVER · ERKEN ERİŞİM</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></div><h3 data-tr="Yapay zeka ön görüşme asistanı" data-en="AI pre-consultation assistant">Yapay zeka ön görüşme asistanı</h3><p data-tr="Hastaya anamnez, fotoğraf ve geliş zamanını sorar; fiyat vermez. Özeti, ilgi düzeyini ve ön teklifi satışçıya devreder." data-en="Asks the patient for history, photos and travel dates; never quotes prices. Hands the summary, interest level and draft quote to sales.">Hastaya anamnez, fotoğraf ve geliş zamanını sorar; fiyat vermez. Özeti, ilgi düzeyini ve ön teklifi satışçıya devreder.</p></div>
     </div>
   </div>
 </section>
@@ -519,7 +528,7 @@ footer>p{font-size:.75rem;color:#94A3B8}
     <div class="s-list reveal">
       <div class="s-item"><h4 data-tr="Klinik başına şifreleme" data-en="Per-clinic encryption">Klinik başına şifreleme</h4><p data-tr="Hassas alanlar her kliniğin kendi anahtarıyla AES-256 ile şifrelenir; klinikler birbirinin verisini göremez." data-en="Sensitive fields are encrypted with AES-256 using each clinic's own key; clinics are fully isolated.">Hassas alanlar her kliniğin kendi anahtarıyla AES-256 ile şifrelenir; klinikler birbirinin verisini göremez.</p></div>
       <div class="s-item"><h4 data-tr="Erişim kaydı" data-en="Access log">Erişim kaydı</h4><p data-tr="Hasta kartını kimin, hangi cihazdan, ne zaman açtığını yönetici görür." data-en="Owners see who opened a patient card, from which device and when.">Hasta kartını kimin, hangi cihazdan, ne zaman açtığını yönetici görür.</p></div>
-      <div class="s-item"><h4 data-tr="Hesap paylaşımı tespiti" data-en="Account-sharing detection">Hesap paylaşımı tespiti</h4><p data-tr="Satışçı hesabı 1 bilgisayar + 1 telefonda çalışır; ortak kullanım tespit edilip yöneticiye bildirilir." data-en="A sales account runs on 1 computer + 1 phone; shared use is detected and reported to the owner.">Satışçı hesabı 1 bilgisayar + 1 telefonda çalışır; ortak kullanım tespit edilip yöneticiye bildirilir.</p></div>
+      <div class="s-item"><h4 data-tr="Hesap paylaşımı tespiti" data-en="Account-sharing detection">Hesap paylaşımı tespiti</h4><p data-tr="Flow ve Stream paketlerinde satışçı hesabı 1 bilgisayar + 1 telefonda çalışır; ortak kullanım tespit edilip yöneticiye bildirilir." data-en="On Flow and Stream a sales account runs on 1 computer + 1 phone; shared use is detected and reported to the owner.">Flow ve Stream paketlerinde satışçı hesabı 1 bilgisayar + 1 telefonda çalışır; ortak kullanım tespit edilip yöneticiye bildirilir.</p></div>
       <div class="s-item"><h4 data-tr="Toplu dışa aktarma kısıtı" data-en="Bulk export restricted">Toplu dışa aktarma kısıtı</h4><p data-tr="Hasta listesini toplu indirme yalnızca yönetici yetkisindedir; olağandışı toplu görüntüleme alarm üretir." data-en="Bulk download of the patient list is owner-only; unusual bulk viewing triggers an alert.">Hasta listesini toplu indirme yalnızca yönetici yetkisindedir; olağandışı toplu görüntüleme alarm üretir.</p></div>
       <div class="s-item"><h4 data-tr="Hasta onamları" data-en="Patient consents">Hasta onamları</h4><p data-tr="Hasta formunda aydınlatma metni ve ayrı açık rıza onayları alınır, kayda geçer." data-en="The patient form collects the privacy notice and separate explicit consents, and records them.">Hasta formunda aydınlatma metni ve ayrı açık rıza onayları alınır, kayda geçer.</p></div>
       <div class="s-item"><h4 data-tr="Rol bazlı ekranlar" data-en="Role-based screens">Rol bazlı ekranlar</h4><p data-tr="Yönetici, satış / hasta koordinatörü ve doktor yalnızca kendi işi için gereken ekranı görür." data-en="Owner, sales / patient coordinator and doctor each see only the screens their work requires.">Yönetici, satış / hasta koordinatörü ve doktor yalnızca kendi işi için gereken ekranı görür.</p></div>
@@ -531,82 +540,66 @@ footer>p{font-size:.75rem;color:#94A3B8}
 <section class="pricing" id="fiyat">
   <div class="wrap">
     <div class="reveal center">
-      <div class="eyebrow" data-tr="Fiyatlandırma" data-en="Pricing">Fiyatlandırma</div>
-      <h2 class="section-h" data-tr="Ekibinizin büyüklüğüne<br><em>göre seçin.</em>" data-en="Choose by<br><em>the size of your team.</em>">Ekibinizin büyüklüğüne<br><em>göre seçin.</em></h2>
-      <p class="section-p" id="pricingIntroSubtitle" data-tr="USD · tanıtım fiyatı · yıllık ödemede 2 ay bedava · lead sınırı yok" data-en="USD · introductory pricing · 2 months free on yearly · no lead limit">USD · tanıtım fiyatı · yıllık ödemede 2 ay bedava · lead sınırı yok</p>
+      <div class="eyebrow" data-tr="Paketler" data-en="Plans">Paketler</div>
+      <h2 class="section-h" data-tr="Flow, Stream, River.<br><em>Ekibinizle birlikte büyür.</em>" data-en="Flow, Stream, River.<br><em>Grows with your team.</em>">Flow, Stream, River.<br><em>Ekibinizle birlikte büyür.</em></h2>
+      <div class="from-price"><span data-tr="Aylık" data-en="From">Aylık</span> <b>$69</b><span data-tr="'dan başlayan fiyatlar · + KDV" data-en=" / month · + VAT">'dan başlayan fiyatlar · + KDV</span></div>
+      <p class="section-p" data-tr="Tüm paketlerde sınırsız doktor ve sınırsız hasta lead'i. Fiyatlara KDV eklenir; yıllık ödemede 2 ay bedava." data-en="Unlimited doctors and unlimited patient leads on every plan. VAT is added; pay yearly and get 2 months free.">Tüm paketlerde sınırsız doktor ve sınırsız hasta lead'i. Fiyatlara KDV eklenir; yıllık ödemede 2 ay bedava.</p>
     </div>
     <div class="price-grid reveal">
-      <div class="p-card p-price-compact">
-        <span class="p-tag" data-tr="Starter" data-en="Starter">Starter</span>
-        <div class="p-desc" style="margin-bottom:.75rem" data-tr="Tek satışçıyla çalışan klinikler." data-en="Clinics with one salesperson.">Tek satışçıyla çalışan klinikler.</div>
-        <div class="p-price-old">
-          <div class="p-price-label" data-tr="Liste fiyatı" data-en="List price">Liste fiyatı</div>
-          <div class="p-price"><s id="wasStarter">$69</s><span class="p-per" data-tr="/ ay" data-en="/ mo">/ ay</span></div>
-        </div>
-        <div class="p-price-introductory" id="starterIntroBlock">
-          <div class="p-price-label introductory" data-tr="Tanıtım fiyatı" data-en="Introductory price">Tanıtım fiyatı</div>
-          <div class="p-price-main"><span id="nowStarter">$45</span><span class="p-per" data-tr="/ ay" data-en="/ mo">/ ay</span></div>
-          <div class="p-remaining-slots" id="starterRemainingSlots" style="display:none"></div>
-        </div>
-        <div class="p-price-main-solo"><span id="nowStarterSolo">$69</span><span class="p-per" data-tr="/ ay" data-en="/ mo">/ ay</span></div>
-        <div class="p-yr" id="yrStarter"><s>$690</s> $450/yıl</div>
+      <div class="p-card plan5">
+        <span class="p-tag">Flow</span>
+        <div class="p-kicker" data-tr="Hasta takibi" data-en="Patient tracking">Hasta takibi</div>
+        <div class="p-desc" data-tr="Tek satışçıyla düzenli hasta takibi." data-en="Organised patient follow-up with one sales rep.">Tek satışçıyla düzenli hasta takibi.</div>
         <div class="p-divider"></div>
         <ul class="p-list">
-          <li data-tr="1 yönetici · 1 satışçı · sınırsız doktor" data-en="1 owner · 1 salesperson · unlimited doctors">1 yönetici · 1 satışçı · sınırsız doktor</li>
-          <li data-tr="Sınırsız hasta lead'i" data-en="Unlimited patient leads">Sınırsız hasta lead'i</li>
-          <li data-tr="Meta Lead Ads ve WhatsApp gelen kutusu" data-en="Meta Lead Ads and WhatsApp inbox">Meta Lead Ads ve WhatsApp gelen kutusu</li>
-          <li data-tr="Kuyruk, pano, görevler ve para akışı" data-en="Queue, board, tasks and money flow">Kuyruk, pano, görevler ve para akışı</li>
-          <li data-tr="Diş şeması, fiyat listesi ve teklif PDF" data-en="Dental chart, price list and proposal PDF">Diş şeması, fiyat listesi ve teklif PDF</li>
-          <li data-tr="Satışçı hesabı 1 bilgisayar + 1 telefon" data-en="Sales account on 1 computer + 1 phone">Satışçı hesabı 1 bilgisayar + 1 telefon</li>
+          <li data-tr="1 yönetici · 1 satışçı · sınırsız doktor" data-en="1 owner · 1 sales rep · unlimited doctors">1 yönetici · 1 satışçı · sınırsız doktor</li>
+          <li data-tr="Hasta kuyruğu, ilgi yüzdesi, WhatsApp ve arama" data-en="Patient queue, interest score, WhatsApp and calling">Hasta kuyruğu, ilgi yüzdesi, WhatsApp ve arama</li>
+          <li data-tr="Teklif hazırlama (elle) ve yasal onamlar" data-en="Proposals (manual) and legal consents">Teklif hazırlama (elle) ve yasal onamlar</li>
+          <li data-tr="Meta / Google lead'leri hasta formu bağlantısıyla" data-en="Meta / Google leads via the patient form link">Meta / Google lead'leri hasta formu bağlantısıyla</li>
+          <li data-tr="Elle görev ve hatırlatma" data-en="Manual tasks and reminders">Elle görev ve hatırlatma</li>
         </ul>
-        <button type="button" class="p-btn" onclick="addToCart('starter')" data-tr="Starter ile başla" data-en="Start with Starter">Starter ile başla</button>
+        <button type="button" class="p-btn" onclick="startTrial()" data-tr="14 gün ücretsiz deneyin" data-en="Try free for 14 days">14 gün ücretsiz deneyin</button>
       </div>
-      <div class="p-card hot p-price-compact">
-        <div class="hot-label" data-tr="ÖNERİLEN" data-en="RECOMMENDED">ÖNERİLEN</div>
-        <span class="p-tag" data-tr="Professional" data-en="Professional">Professional</span>
-        <div class="p-desc" style="margin-bottom:.75rem" data-tr="Satış ekibi olan klinikler." data-en="Clinics with a sales team.">Satış ekibi olan klinikler.</div>
-        <div class="p-price-old">
-          <div class="p-price-label" data-tr="Liste fiyatı" data-en="List price">Liste fiyatı</div>
-          <div class="p-price"><s id="wasPro">$119</s><span class="p-per" data-tr="/ ay" data-en="/ mo">/ ay</span></div>
-        </div>
-        <div class="p-price-introductory" id="proIntroBlock">
-          <div class="p-price-label introductory" data-tr="Tanıtım fiyatı" data-en="Introductory price">Tanıtım fiyatı</div>
-          <div class="p-price-main"><span id="nowPro">$79</span><span class="p-per" data-tr="/ ay" data-en="/ mo">/ ay</span></div>
-          <div class="p-remaining-slots" id="proRemainingSlots" style="display:none"></div>
-        </div>
-        <div class="p-price-main-solo"><span id="nowProSolo">$119</span><span class="p-per" data-tr="/ ay" data-en="/ mo">/ ay</span></div>
-        <div class="p-yr" id="yrPro"><s>$1,190</s> $790/yıl</div>
+      <div class="p-card plan5 hot">
+        <div class="hot-label" data-tr="EN ÇOK TERCİH EDİLEN" data-en="MOST POPULAR">EN ÇOK TERCİH EDİLEN</div>
+        <span class="p-tag">Stream</span>
+        <div class="p-kicker" data-tr="Otomasyon + 2 satışçı" data-en="Automation + 2 sales reps">Otomasyon + 2 satışçı</div>
+        <div class="p-desc" data-tr="İşi otomatiğe bağlamak isteyen klinikler." data-en="Clinics ready to automate the work.">İşi otomatiğe bağlamak isteyen klinikler.</div>
         <div class="p-divider"></div>
         <ul class="p-list">
-          <li data-tr="Starter'daki her şey" data-en="Everything in Starter">Starter'daki her şey</li>
-          <li data-tr="Sınırsız satışçı · sınırsız doktor" data-en="Unlimited salespeople · unlimited doctors">Sınırsız satışçı · sınırsız doktor</li>
-          <li data-tr="Ekip görünümü, hasta aktarma, ekip hareketleri" data-en="Team view, patient reassignment, team activity">Ekip görünümü, hasta aktarma, ekip hareketleri</li>
-          <li data-tr="Satışçı performansı ve görüşme sonucu oranı" data-en="Sales performance and call-outcome rate">Satışçı performansı ve görüşme sonucu oranı</li>
-          <li data-tr="Reklam getirisi (ROAS, CPL) ve Google Ads" data-en="Return on ads (ROAS, CPL) and Google Ads">Reklam getirisi (ROAS, CPL) ve Google Ads</li>
-          <li data-tr="Yapay zeka asistanı (erken erişim) · öncelikli destek" data-en="AI assistant (early access) · priority support">Yapay zeka asistanı (erken erişim) · öncelikli destek</li>
+          <li data-tr="1 yönetici · 2 satışçı · sınırsız doktor" data-en="1 owner · 2 sales reps · unlimited doctors">1 yönetici · 2 satışçı · sınırsız doktor</li>
+          <li data-tr="Flow'daki her şey" data-en="Everything in Flow">Flow'daki her şey</li>
+          <li data-tr="Otomatik ön teklif, diş şeması ve teklif PDF" data-en="Automatic draft quote, dental chart and proposal PDF">Otomatik ön teklif, diş şeması ve teklif PDF</li>
+          <li data-tr="Meta / Google lead'lerinin otomatik aktarımı" data-en="Automatic import of Meta / Google leads">Meta / Google lead'lerinin otomatik aktarımı</li>
+          <li data-tr="Takip planları ve 10 dk ilk temas uyarısı" data-en="Follow-up plans and 10-minute first-contact alert">Takip planları ve 10 dk ilk temas uyarısı</li>
+          <li data-tr="İhtiyaca göre ek satışçı" data-en="Extra sales reps as needed">İhtiyaca göre ek satışçı</li>
         </ul>
-        <button type="button" class="p-btn" onclick="addToCart('pro')" data-tr="Professional ile başla" data-en="Start with Professional">Professional ile başla</button>
+        <button type="button" class="p-btn" onclick="startTrial()" data-tr="14 gün ücretsiz deneyin" data-en="Try free for 14 days">14 gün ücretsiz deneyin</button>
       </div>
-      <div class="p-card p-price-compact">
-        <span class="p-tag" data-tr="Enterprise" data-en="Enterprise">Enterprise</span>
-        <div class="p-desc" style="margin-bottom:.75rem" data-tr="Çok lokasyonlu klinik grupları." data-en="Multi-location clinic groups.">Çok lokasyonlu klinik grupları.</div>
-        <a href="mailto:info@nodustrategy.com" class="p-price-contact" data-contact-mail data-tr="Özel teklif" data-en="Custom quote" onclick="return openContactMail(event,this)">Özel teklif</a>
+      <div class="p-card plan5">
+        <span class="p-tag">River</span>
+        <div class="p-kicker" data-tr="Ekip, reklam getirisi + yapay zeka" data-en="Team, ad ROI + AI assistant">Ekip, reklam getirisi + yapay zeka</div>
+        <div class="p-desc" data-tr="Satış ekibini ve reklam bütçesini yöneten klinikler." data-en="Clinics managing a sales team and an ad budget.">Satış ekibini ve reklam bütçesini yöneten klinikler.</div>
         <div class="p-divider"></div>
         <ul class="p-list">
-          <li data-tr="Professional'daki her şey" data-en="Everything in Professional">Professional'daki her şey</li>
-          <li data-tr="Birden fazla klinik ve şube" data-en="Multiple clinics and branches">Birden fazla klinik ve şube</li>
-          <li data-tr="Özel kurulum ve entegrasyon" data-en="Custom onboarding and integration">Özel kurulum ve entegrasyon</li>
+          <li data-tr="1 yönetici · 4 satışçı · sınırsız doktor" data-en="1 owner · 4 sales reps · unlimited doctors">1 yönetici · 4 satışçı · sınırsız doktor</li>
+          <li data-tr="Stream'deki her şey" data-en="Everything in Stream">Stream'deki her şey</li>
+          <li data-tr="Reklam getirisi: CPL, ROAS ve para akışı" data-en="Ad return: CPL, ROAS and money flow">Reklam getirisi: CPL, ROAS ve para akışı</li>
+          <li data-tr="Ekip hareketleri ve satışçı karşılaştırması" data-en="Team activity and sales rep comparison">Ekip hareketleri ve satışçı karşılaştırması</li>
+          <li data-tr="Yapay zeka asistanı (erken erişim)" data-en="AI assistant (early access)">Yapay zeka asistanı (erken erişim)</li>
+          <li data-tr="İhtiyaca göre ek satışçı" data-en="Extra sales reps as needed">İhtiyaca göre ek satışçı</li>
         </ul>
-        <a href="mailto:info@nodustrategy.com" class="p-btn" data-contact-mail data-tr="İletişime geçin" data-en="Contact us" onclick="return openContactMail(event,this)">İletişime geçin</a>
+        <button type="button" class="p-btn" onclick="startTrial()" data-tr="14 gün ücretsiz deneyin" data-en="Try free for 14 days">14 gün ücretsiz deneyin</button>
       </div>
     </div>
     <div class="trial-box reveal">
-      <p><b data-tr="14 gün ücretsiz deneyin." data-en="Try free for 14 days.">14 gün ücretsiz deneyin.</b> <span data-tr="Professional planın tamamı açık, kredi kartı gerekmez." data-en="The full Professional plan, no credit card required.">Professional planın tamamı açık, kredi kartı gerekmez.</span></p>
+      <p><b data-tr="14 gün ücretsiz deneyin." data-en="Try free for 14 days.">14 gün ücretsiz deneyin.</b> <span data-tr="Deneme River paketiyle başlar, kredi kartı gerekmez. Süre bitince size uyan paketi seçersiniz." data-en="The trial starts on River, no credit card required. When it ends, pick the plan that fits.">Deneme River paketiyle başlar, kredi kartı gerekmez. Süre bitince size uyan paketi seçersiniz.</span></p>
       <button type="button" class="btn btn-teal" onclick="startTrial()" data-tr="Denemeyi başlat" data-en="Start trial">Denemeyi başlat</button>
     </div>
-    <div class="setup-service-compact reveal" id="setupIntroLine">
-      <p><span data-tr="Opsiyonel kurulum hizmeti — Meta ve WhatsApp bağlantısı, hasta formu, fiyat listesi ve ekip eğitimi. Tanıtım fiyatı:" data-en="Optional setup service — Meta and WhatsApp connection, patient form, price list and team training. Introductory price:">Opsiyonel kurulum hizmeti — Meta ve WhatsApp bağlantısı, hasta formu, fiyat listesi ve ekip eğitimi. Tanıtım fiyatı:</span> <strong id="nowSetup">$99</strong> (<s id="wasSetup">$149</s>)</p>
-      <button type="button" class="p-btn" onclick="addToCart('setup')" data-tr="Kurulum ekle" data-en="Add setup">Kurulum ekle</button>
+    <div class="extra-row reveal">
+      <div><b data-tr="Çok lokasyonlu klinik grupları" data-en="Multi-location clinic groups">Çok lokasyonlu klinik grupları</b><span data-tr="Birden fazla şube, özel kurulum ve entegrasyon için teklif hazırlarız." data-en="Multiple branches, custom onboarding and integration — we'll prepare a quote.">Birden fazla şube, özel kurulum ve entegrasyon için teklif hazırlarız.</span></div>
+      <div><b data-tr="Kurulum desteği" data-en="Setup support">Kurulum desteği</b><span data-tr="Meta ve WhatsApp bağlantısı, hasta formu, fiyat listesi ve ekip eğitimini birlikte tamamlarız." data-en="We complete the Meta and WhatsApp connection, patient form, price list and team training together.">Meta ve WhatsApp bağlantısı, hasta formu, fiyat listesi ve ekip eğitimini birlikte tamamlarız.</span></div>
+      <a href="mailto:info@nodustrategy.com" class="btn btn-line" data-contact-mail onclick="return openContactMail(event,this)" data-tr="İletişime geçin" data-en="Contact us">İletişime geçin</a>
     </div>
   </div>
 </section>
@@ -621,11 +614,15 @@ footer>p{font-size:.75rem;color:#94A3B8}
     <div class="faq-list reveal">
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)" data-tr="Ücretsiz deneme nasıl işliyor?" data-en="How does the free trial work?">Ücretsiz deneme nasıl işliyor?</div>
-        <div class="faq-a" data-tr="14 gün boyunca Professional planın tüm özelliklerini kredi kartı olmadan kullanırsınız. Hesabınız hemen açılır. Süre bitince Starter ya da Professional seçerek aynı hesapla devam edersiniz." data-en="For 14 days you use every Professional feature without a credit card. Your account opens immediately. When the trial ends, pick Starter or Professional and continue with the same account.">14 gün boyunca Professional planın tüm özelliklerini kredi kartı olmadan kullanırsınız. Hesabınız hemen açılır. Süre bitince Starter ya da Professional seçerek aynı hesapla devam edersiniz.</div>
+        <div class="faq-a" data-tr="14 gün boyunca River paketinin tüm özelliklerini kredi kartı olmadan kullanırsınız. Hesabınız hemen açılır. Süre bitince Flow, Stream veya River seçerek aynı hesapla devam edersiniz." data-en="For 14 days you use every River feature without a credit card. Your account opens immediately. When the trial ends, choose Flow, Stream or River and continue with the same account.">14 gün boyunca River paketinin tüm özelliklerini kredi kartı olmadan kullanırsınız. Hesabınız hemen açılır. Süre bitince Flow, Stream veya River seçerek aynı hesapla devam edersiniz.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)" data-tr="Flow, Stream ve River arasındaki fark ne?" data-en="What's the difference between Flow, Stream and River?">Flow, Stream ve River arasındaki fark ne?</div>
+        <div class="faq-a" data-tr="Flow hasta takibinin temelini verir: kuyruk, WhatsApp, elle teklif ve görevler. Stream işi otomatiğe bağlar: otomatik ön teklif, diş şeması, teklif PDF, Meta/Google lead'lerinin otomatik aktarımı ve takip planları; 2 satışçıyla gelir. River, satış ekibi ve reklam bütçesi yöneten klinikler içindir: reklam getirisi, para akışı, ekip karşılaştırması ve yapay zeka asistanı; 4 satışçıyla gelir." data-en="Flow covers the basics of patient follow-up: queue, WhatsApp, manual proposals and tasks. Stream automates the work: automatic draft quote, dental chart, proposal PDF, automatic Meta/Google lead import and follow-up plans, with 2 sales reps. River is for clinics running a sales team and an ad budget: ad return, money flow, team comparison and the AI assistant, with 4 sales reps.">Flow hasta takibinin temelini verir: kuyruk, WhatsApp, elle teklif ve görevler. Stream işi otomatiğe bağlar: otomatik ön teklif, diş şeması, teklif PDF, Meta/Google lead'lerinin otomatik aktarımı ve takip planları; 2 satışçıyla gelir. River, satış ekibi ve reklam bütçesi yöneten klinikler içindir: reklam getirisi, para akışı, ekip karşılaştırması ve yapay zeka asistanı; 4 satışçıyla gelir.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)" data-tr="Kurulum ne kadar sürer?" data-en="How long does setup take?">Kurulum ne kadar sürer?</div>
-        <div class="faq-a" data-tr="Uygulama içindeki kurulum rehberi sizi adım adım yönlendirir: klinik bilgileri, çok dilli hasta formu, ekip, bildirimler ve test. Meta ve WhatsApp bağlantısı için ayrı rehber vardır. İsterseniz opsiyonel kurulum hizmetiyle bu adımları birlikte tamamlarız." data-en="The in-app setup guide walks you through it: clinic details, multilingual patient form, team, notifications and a test. Meta and WhatsApp have their own guide. With the optional setup service we complete these steps together.">Uygulama içindeki kurulum rehberi sizi adım adım yönlendirir: klinik bilgileri, çok dilli hasta formu, ekip, bildirimler ve test. Meta ve WhatsApp bağlantısı için ayrı rehber vardır. İsterseniz opsiyonel kurulum hizmetiyle bu adımları birlikte tamamlarız.</div>
+        <div class="faq-a" data-tr="Uygulama içindeki kurulum rehberi sizi adım adım yönlendirir: klinik bilgileri, çok dilli hasta formu, ekip, bildirimler ve test. Meta ve WhatsApp bağlantısı için ayrı rehber vardır. İsterseniz kurulum desteğiyle bu adımları birlikte tamamlarız." data-en="The in-app setup guide walks you through it: clinic details, multilingual patient form, team, notifications and a test. Meta and WhatsApp have their own guide. With our setup support we complete these steps together.">Uygulama içindeki kurulum rehberi sizi adım adım yönlendirir: klinik bilgileri, çok dilli hasta formu, ekip, bildirimler ve test. Meta ve WhatsApp bağlantısı için ayrı rehber vardır. İsterseniz kurulum desteğiyle bu adımları birlikte tamamlarız.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)" data-tr="Meta reklamlarım ve WhatsApp hesabım nasıl bağlanır?" data-en="How do my Meta ads and WhatsApp connect?">Meta reklamlarım ve WhatsApp hesabım nasıl bağlanır?</div>
@@ -652,7 +649,7 @@ footer>p{font-size:.75rem;color:#94A3B8}
 <section class="cta-fin">
   <div class="wrap reveal">
     <div class="cta-box">
-      <div class="eyebrow" id="ctaIntroEyebrow" data-tr="Tanıtım fiyatı" data-en="Introductory pricing">Tanıtım fiyatı</div>
+      <div class="eyebrow" data-tr="14 gün ücretsiz · kredi kartı yok" data-en="14 days free · no credit card">14 gün ücretsiz · kredi kartı yok</div>
       <h2 class="section-h" data-tr="Yarın sabah ekibiniz<br><em>kuyrukla başlasın.</em>" data-en="Tomorrow morning, your team<br><em>starts with the queue.</em>">Yarın sabah ekibiniz<br><em>kuyrukla başlasın.</em></h2>
       <p data-tr="Hesabı bugün açın, hasta formunu bağlayın; ilk lead geldiğinde kimin, ne zaman, ne yapacağı ekranda olsun." data-en="Open your account today and connect your patient form — when the first lead arrives, who does what and when is already on screen.">Hesabı bugün açın, hasta formunu bağlayın; ilk lead geldiğinde kimin, ne zaman, ne yapacağı ekranda olsun.</p>
       <div class="acts">
@@ -690,7 +687,6 @@ footer>p{font-size:.75rem;color:#94A3B8}
   <p data-tr="© 2026 CliniPipes. Tüm hakları saklıdır." data-en="© 2026 CliniPipes. All rights reserved.">© 2026 CliniPipes. Tüm hakları saklıdır.</p>
 </footer>
 
-<button class="cart-fab" id="cartFab" onclick="openCart()">🛒 <span data-tr="Sepet" data-en="Cart">Sepet</span> <span class="cart-count" id="cartCount">0</span></button>
 <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
 <aside class="cart-panel" id="cartPanel">
   <div class="cart-head"><h3 data-tr="Sepetiniz" data-en="Your Cart">Sepetiniz</h3><button class="cart-close" onclick="closeCart()">&times;</button></div>
