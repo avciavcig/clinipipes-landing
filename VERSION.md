@@ -2,10 +2,18 @@
 
 | Sürüm | Portal eşlemesi | Özet |
 |-------|-----------------|------|
+| **v3.2** | Clinic-Portal V5.0 | Tutarsız kurgu: kapora/ciro/ROAS ifadeleri ve tutar gösteren ekranlar kaldırıldı |
 | **v3.1** | Clinic-Portal V5.0 | Paketler Flow / Stream / River; sayfada fiyat yok (aylık $69'dan başlayan), sepet kaldırıldı |
 | **v3.0** | Clinic-Portal V5.0 | Yeni arayüz tanıtımı, içerik baştan yazıldı, portal görsel diliyle hizalı tasarım |
 | **v2.3** | Clinic-Portal V4.1.1 | V4.1.1 senkron: dayanıklılık pazarlama, admin portal sürüm probe |
 | **v2.2** | V4.1.0 | Fiyat/kurulum platform-sync, demo capture |
+
+## v3.2 — Tutarsız kurgu (Aralık 2026)
+
+- Konumlandırma süreç ve hasta sayısı üzerine: "İlk mesajdan kliniğe gelişe, her hasta tek ekranda"
+- Kapora, tahsilat, para akışı, ROAS, ön teklif fiyatı ve "masadaki para" ifadeleri kaldırıldı; reklam metriği lead ve hasta başına maliyet
+- Demo görselleri `demo/v6/`: Pano, Doktor kuyruğu, Diş şeması (fiyat paneli kırpılmış), Gelen kutusu, Ekip görevleri (üst özet) — hiçbirinde tutar yok
+- Hero'daki telefon görseli kaldırıldı (tutar içeriyordu); `demo/v5/` artık kullanılmıyor
 
 ## v3.1 — Paketler: Flow / Stream / River (Aralık 2026)
 
