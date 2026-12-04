@@ -488,10 +488,9 @@ function loadPrices() {
   fetch('/content.json').then(function (r) { return r.json(); }).then(function (c) {
     if (!c) return;
     applyPricing(c);
-    if (c.demo) applyDemo(c.demo);
-    if (c.landing) applyLanding(c.landing);
+    /* v3.0 (CliniPipes 5.0 tanıtımı): sayfa metinleri ve demo görselleri index.html'de.
+       content.json içindeki eski 'landing' / 'demo' metinleri artık sayfayı ezmez. */
     refreshIntroductoryUi(c);
-    loadDemoData();
     // Override with live pricing from portal
     fetch(PORTAL_PRICING_URL).then(function (r) { return r.json(); }).then(function (p) {
       if (!p || !p.starter || !p.pro) return;
@@ -504,7 +503,7 @@ function loadPrices() {
       paintCard('Pro', p.pro.listMonthly, p.pro.monthly,
         p.pro.yearly, p.pro.yearly, true);
     }).catch(function () {});
-  }).catch(function () { loadDemoData(); });
+  }).catch(function () {});
 }
 
 function loadDemoData() {

@@ -11,166 +11,18 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>CliniPipes — Sağlık Turizmi Kliniklerine Özel Yönetim Sistemi</title>
+<title>CliniPipes — Sağlık Turizmi Klinikleri İçin Hasta ve Satış Sistemi</title>
+<meta name="description" content="Reklamdan kaporaya her hasta tek ekranda. Sağlık turizmi kliniklerine özel hasta kuyruğu, diş şeması, teklif PDF, WhatsApp ve Meta Lead Ads. 14 gün ücretsiz.">
+<meta name="theme-color" content="#0B1B2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2715%27 fill=%27%230D9488%27/%3E%3Cpath d=%27M43 19.5 A16 16 0 1 0 43 44.5%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%276.5%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2747.5%27 cy=%2732%27 r=%274.6%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#0E0E0C;
-  --g:#1D9E75;
-  --g2:#0f7a5a;
-  --g-dim:rgba(29,158,117,.12);
-  --cream:#FAFAF8;
-  --off:#F2F2EE;
-  --muted:#7A7A75;
-  --border:rgba(14,14,12,.09);
-  --w:#fff;
-  --r:14px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
-a{text-decoration:none;color:inherit}
- 
-/* ── SCROLL REVEAL ── */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
- 
-/* ── NAV ── */
-nav{position:sticky;top:0;z-index:200;background:rgba(14,14,12,.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:.85rem 4%;border-bottom:1px solid rgba(255,255,255,.05)}
-.logo{display:flex;align-items:center;gap:.5rem;color:#fff;font-size:1rem;font-weight:600;letter-spacing:-.01em}
-.logo-mark{color:var(--g);font-size:1.2rem;line-height:1}
-.nav-mid{display:flex;gap:2rem}
-.nav-mid a{color:rgba(255,255,255,.55);font-size:.83rem;transition:color .2s}
-.nav-mid a:hover{color:#fff}
-.nav-r{display:flex;align-items:center;gap:.75rem}
-.lang-btn{background:none;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.5);font-size:.75rem;padding:.3rem .7rem;border-radius:5px;cursor:pointer;font-family:inherit;transition:all .2s}
-.lang-btn:hover{border-color:rgba(255,255,255,.4);color:#fff}
-.nav-cta{background:var(--g);color:#fff;padding:.5rem 1.2rem;border-radius:7px;font-size:.83rem;font-weight:600;transition:background .2s}
-.nav-cta:hover{background:var(--g2)}
- 
-/* ── INTRO STRIP ── */
 .introductory-strip{background:var(--g);color:#fff;text-align:center;padding:.6rem 1rem;font-size:.8rem;font-weight:500}
 .p-price-compact .p-price-old.is-off{display:none}
 .p-remaining-slots{font-size:.72rem;color:var(--g2);font-weight:600;margin-top:.35rem}
 .p-card.hot .p-remaining-slots{color:var(--g)}
- 
-/* ── HERO ── */
-.hero{background:var(--ink);min-height:78vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;padding:5rem 4%}
-.h-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--g-dim);border:1px solid rgba(29,158,117,.25);color:var(--g);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.32rem .85rem;border-radius:20px;margin-bottom:1.5rem}
-.h-eyebrow::before{content:'';width:5px;height:5px;background:var(--g);border-radius:50%;animation:blink 2.4s ease infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.hero h1{font-family:'Playfair Display',serif;font-size:3.2rem;color:#fff;line-height:1.12;font-weight:700;letter-spacing:-.025em;margin-bottom:1.4rem}
-.hero h1 em{color:var(--g);font-style:italic}
-.hero-desc{color:rgba(255,255,255,.58);font-size:1rem;line-height:1.8;max-width:480px;margin-bottom:2.25rem}
-.h-actions{display:flex;gap:.85rem;align-items:center;flex-wrap:wrap}
-.btn-g{background:var(--g);color:#fff;padding:.8rem 1.75rem;border-radius:8px;font-size:.9rem;font-weight:600;display:inline-flex;align-items:center;gap:.45rem;transition:all .2s}
-.btn-g:hover{background:var(--g2);transform:translateY(-1px)}
-.btn-ghost-w{color:rgba(255,255,255,.55);font-size:.86rem;display:inline-flex;align-items:center;gap:.35rem;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:.1rem;transition:color .2s}
-.btn-ghost-w:hover{color:#fff}
-.h-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.25rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.07)}
-.h-trust-item{display:flex;flex-direction:column;gap:.2rem}
-.trust-val{color:var(--g);font-weight:700;font-size:.88rem;line-height:1.2}
-.trust-lbl{font-size:.72rem;color:rgba(255,255,255,.42);line-height:1.35}
- 
-/* ── HERO PRODUCT MOCK ── */
-.hero-mock{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:var(--r);overflow:hidden}
-.mock-bar{background:rgba(255,255,255,.06);padding:.65rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.06)}
-.mock-dot{width:9px;height:9px;border-radius:50%}
-.mock-bar-title{font-size:.72rem;color:rgba(255,255,255,.3);margin-left:.5rem}
-.mock-sidebar{display:grid;grid-template-columns:140px 1fr}
-.mock-nav{background:rgba(0,0,0,.25);padding:1rem .75rem;display:flex;flex-direction:column;gap:.25rem}
-.mock-nav-item{font-size:.72rem;color:rgba(255,255,255,.35);padding:.4rem .65rem;border-radius:5px;display:flex;align-items:center;gap:.4rem;cursor:default}
-.mock-nav-item.active{background:rgba(29,158,117,.2);color:var(--g)}
-.mock-content{padding:1.25rem}
-.mock-kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1rem}
-.mock-kpi{background:rgba(255,255,255,.05);border-radius:7px;padding:.75rem;text-align:center}
-.mock-kpi-v{font-size:1.3rem;font-weight:700;color:#fff;display:block;font-family:'Playfair Display',serif}
-.mock-kpi-l{font-size:.62rem;color:rgba(255,255,255,.3);margin-top:.15rem}
-.mock-table-row{display:grid;grid-template-columns:1fr 100px 80px;gap:.5rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.05);align-items:center}
-.mock-table-row:last-child{border:none}
-.patient-n{font-size:.75rem;color:rgba(255,255,255,.75);font-weight:500}
-.patient-c{font-size:.65rem;color:rgba(255,255,255,.3)}
-.mock-tag{font-size:.62rem;font-weight:700;padding:.18rem .55rem;border-radius:8px;text-align:center}
-.tag-ok{background:rgba(29,158,117,.2);color:var(--g)}
-.tag-w{background:rgba(234,179,8,.15);color:#eab308}
-.tag-p{background:rgba(99,102,241,.18);color:#a5b4fc}
-.tag-f{background:rgba(249,115,22,.15);color:#fb923c}
-.mock-amt{font-size:.72rem;color:rgba(255,255,255,.5);text-align:right}
- 
-/* ── SHARED ── */
-.wrap{max-width:1160px;margin:0 auto;padding:0 4%}
-.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:.85rem}
-.section-h{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;line-height:1.15;letter-spacing:-.025em;margin-bottom:.85rem}
-.section-h em{color:var(--g);font-style:italic}
-.section-p{color:var(--muted);font-size:.95rem;line-height:1.75;max-width:520px;margin-bottom:2.25rem}
- 
-/* ── BEFORE/AFTER ── */
-.compare{padding:6rem 0;background:var(--off)}
-.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
-.compare-col{border-radius:var(--r);overflow:hidden}
-.compare-head{padding:1rem 1.5rem;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem}
-.col-before .compare-head{background:#fee2e2;color:#dc2626}
-.col-after .compare-head{background:var(--g-dim);color:var(--g2)}
-.compare-body{background:#fff;border:1px solid var(--border);border-top:none;padding:1.5rem;display:flex;flex-direction:column;gap:.85rem}
-.col-after .compare-body{border-color:rgba(29,158,117,.2)}
-.compare-item{display:flex;align-items:flex-start;gap:.75rem;font-size:.88rem;line-height:1.6}
-.compare-item .icon{flex-shrink:0;margin-top:.1rem;font-size:.95rem}
-.col-before .compare-item{color:#6b7280}
-.col-after .compare-item{color:#374151;font-weight:500}
- 
-/* ── PIPELINE ── */
-.pipeline{background:var(--ink);padding:6rem 0}
-.pipeline .section-h{color:#fff}
-.pipeline .section-p{color:rgba(255,255,255,.45)}
-.pipe-track{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:.75rem;margin-top:3rem}
-.pipe-track::before{content:'';position:absolute;top:28px;left:7%;right:7%;height:1px;background:linear-gradient(90deg,var(--g) 0%,rgba(29,158,117,.2) 100%);z-index:0}
-.pipe-step{position:relative;z-index:1;text-align:center;padding:0 .5rem}
-.pipe-icon{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--g);background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin:0 auto 1rem;transition:all .25s}
-.pipe-step:hover .pipe-icon{background:var(--g);border-color:var(--g);transform:scale(1.08)}
-.pipe-step h4{font-size:.82rem;font-weight:600;color:#fff;margin-bottom:.4rem;line-height:1.35}
-.pipe-step p{font-size:.72rem;color:rgba(255,255,255,.38);line-height:1.6}
-.pipe-connector{position:absolute;top:14px;right:-8%;font-size:.65rem;color:rgba(29,158,117,.5);z-index:2}
- 
-/* ── FEATURES ── */
-.features{padding:6rem 0;background:var(--cream)}
-.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:3rem}
-.feat{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;transition:all .25s}
-.feat:hover{box-shadow:0 6px 24px rgba(0,0,0,.07);border-color:rgba(29,158,117,.3);transform:translateY(-2px)}
-.feat-ic{width:40px;height:40px;background:var(--g-dim);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:1rem}
-.feat h3{font-size:.88rem;font-weight:600;margin-bottom:.4rem;line-height:1.35}
-.feat p{font-size:.78rem;color:var(--muted);line-height:1.65}
- 
-/* ── DEMO ── */
-.demo{background:var(--off);padding:4.5rem 0}
-.demo .section-h{color:var(--ink)}
-.demo .section-p{color:var(--muted)}
-.demo-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border);padding-bottom:0;flex-wrap:wrap}
-.demo-tab{padding:.55rem 1rem;font-size:.82rem;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
-.demo-tab.on{color:var(--ink);border-bottom-color:var(--g);font-weight:600}
-.demo-frame{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;max-height:min(560px,65vh);display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(14,14,12,.06)}
-.demo-scroll{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
-.demo-scroll::-webkit-scrollbar{width:8px}
-.demo-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:999px}
-.demo-panel{display:none}
-.demo-panel.on{display:block}
-.demo-panel img{width:100%;height:auto;display:block;border:0;background:#F8FAFC}
-.demo-cap{padding:.75rem 1.25rem;font-size:.78rem;color:var(--muted);border-top:1px solid var(--border);background:var(--cream);flex-shrink:0}
- 
-/* ── FAQ ── */
-.faq{padding:4rem 0;background:var(--cream)}
-.faq-more{margin-top:1.5rem;font-size:.88rem}
-.faq-more a{color:var(--g);font-weight:600}
-.faq-list{margin-top:2.5rem;max-width:720px}
-.faq-item{border-bottom:1px solid var(--border);padding:1.25rem 0}
-.faq-q{font-size:.95rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:1rem}
-.faq-q::after{content:'+';font-size:1.2rem;color:var(--g);flex-shrink:0;font-weight:300;transition:transform .2s}
-.faq-item.open .faq-q::after{transform:rotate(45deg)}
-.faq-a{font-size:.88rem;color:var(--muted);line-height:1.75;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
-.faq-item.open .faq-a{max-height:200px;padding-top:.75rem}
- 
-/* ── PRICING ── */
-.pricing{padding:4.5rem 0;background:var(--off)}
 .p-price-compact .p-price-old{display:block;margin-bottom:.5rem}
 .p-price-compact .p-price-old .p-price{font-size:1.35rem;color:var(--muted);line-height:1.2}
 .p-price-compact .p-price-old .p-price s{color:var(--muted)}
@@ -178,39 +30,22 @@ nav{position:sticky;top:0;z-index:200;background:rgba(14,14,12,.97);backdrop-fil
 .p-card.hot .p-price-compact .p-price-old .p-price-label{color:rgba(255,255,255,.4)}
 .p-price-compact .p-price-introductory{margin-top:.15rem}
 .p-price-compact .p-price-main{display:flex;align-items:baseline;gap:.35rem;margin:.15rem 0 .45rem}
-.p-price-compact .p-price-main span{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--g);line-height:1}
+.p-price-compact .p-price-main span{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:var(--g);line-height:1}
 .p-card.hot .p-price-compact .p-price-main span{color:var(--g)}
 .p-price-compact .p-price-introductory.is-off{display:none}
 .p-price-compact .p-price-introductory.is-off + .p-price-main-solo{display:flex}
 .p-price-compact .p-price-main-solo{display:none;align-items:baseline;gap:.35rem;margin:.25rem 0 .5rem}
-.p-price-compact .p-price-main-solo span{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--ink);line-height:1}
+.p-price-compact .p-price-main-solo span{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:var(--ink);line-height:1}
 .p-card.hot .p-price-compact .p-price-main-solo span{color:#fff}
 .p-price-compact .p-yr{font-size:.78rem;color:var(--muted);margin-bottom:.5rem}
 .p-card.hot .p-price-compact .p-yr{color:rgba(255,255,255,.45)}
 .setup-service-compact{margin-top:1.25rem;background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .setup-service-compact p{font-size:.88rem;color:var(--muted);margin:0;flex:1;min-width:200px}
 .setup-service-compact .p-btn{width:auto;padding:.65rem 1.1rem;font-size:.82rem;margin:0}
-.price-grid{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:1.25rem}
-.p-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:2rem;position:relative}
-.p-card.hot{background:var(--ink);border-color:var(--ink)}
-.hot-label{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;font-size:.68rem;font-weight:700;padding:.28rem 1rem;border-radius:14px;white-space:nowrap;letter-spacing:.05em}
-.p-tag{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
-.p-card.hot .p-tag{color:rgba(255,255,255,.35)}
-.p-name{font-size:1rem;font-weight:600;margin-bottom:.1rem}
-.p-card.hot .p-name{color:#fff}
-.p-desc{font-size:.78rem;color:var(--muted);margin-bottom:1rem}
-.p-card.hot .p-desc{color:rgba(255,255,255,.35)}
-.p-price{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;color:var(--g);line-height:1}
+.p-price{font-family:'Space Grotesk',sans-serif;font-size:2.6rem;font-weight:700;color:var(--g);line-height:1}
 .p-per{font-size:.8rem;color:var(--muted);margin:.2rem 0 .3rem}
 .p-card.hot .p-per{color:rgba(255,255,255,.35)}
 .p-yr{display:inline-block;font-size:.72rem;color:var(--g2);background:var(--g-dim);padding:.25rem .65rem;border-radius:12px;margin-bottom:1.25rem}
-.p-divider{height:1px;background:var(--border);margin:1.1rem 0}
-.p-card.hot .p-divider{background:rgba(255,255,255,.08)}
-.p-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.75rem}
-.p-list li{font-size:.82rem;color:var(--muted);display:flex;align-items:flex-start;gap:.45rem}
-.p-list li::before{content:'✓';color:var(--g);font-weight:700;flex-shrink:0;margin-top:.05rem}
-.p-card.hot .p-list li{color:rgba(255,255,255,.5)}
-.p-btn{display:block;text-align:center;padding:.8rem;border-radius:8px;font-size:.88rem;font-weight:600;background:var(--ink);color:#fff;transition:all .2s;border:none;cursor:pointer;font-family:inherit;width:100%;text-decoration:none}
 .p-price s{font-size:1.2rem;color:var(--muted);font-weight:500;margin-right:.35rem;text-decoration:line-through}
 .p-card.hot .p-price s{color:rgba(255,255,255,.35)}
 .cart-fab{position:fixed;bottom:24px;right:24px;z-index:1000;background:var(--g);color:#fff;border:none;border-radius:100px;padding:.85rem 1.25rem;font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(14,14,12,.18);display:flex;align-items:center;gap:.5rem}
@@ -220,7 +55,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(14,14,12,.97);backdrop-fil
 .cart-panel{position:fixed;top:0;right:0;height:100%;width:380px;max-width:90vw;background:var(--cream);z-index:1002;transform:translateX(100%);transition:transform .28s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(14,14,12,.15)}
 .cart-panel.open{transform:translateX(0)}
 .cart-head{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border)}
-.cart-head h3{font-family:'Playfair Display',serif;font-size:1.25rem;margin:0}
+.cart-head h3{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin:0}
 .cart-close{background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--muted)}
 .cart-period{display:flex;margin:1rem 1.5rem 0;border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .cart-period button{flex:1;background:none;border:none;padding:.5rem;font-family:inherit;font-size:.8rem;cursor:pointer;color:var(--muted)}
@@ -243,7 +78,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(14,14,12,.97);backdrop-fil
 .co-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-46%);width:540px;max-width:92vw;max-height:88vh;background:var(--cream);border-radius:14px;z-index:1101;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s;box-shadow:0 20px 60px rgba(14,14,12,.3)}
 .co-modal.open{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
 .co-head{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.4rem;border-bottom:1px solid var(--border)}
-.co-head h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin:0}
+.co-head h3{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin:0}
 .co-close{background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--muted)}
 .co-body{padding:1.2rem 1.4rem;overflow-y:auto}
 .co-summary .row{display:flex;justify-content:space-between;padding:.25rem 0;color:var(--muted);font-size:.88rem}
@@ -253,22 +88,17 @@ nav{position:sticky;top:0;z-index:200;background:rgba(14,14,12,.97);backdrop-fil
 .co-check{display:flex;gap:.55rem;font-size:.85rem;margin:1rem 0;cursor:pointer}
 .co-confirm{width:100%;background:var(--g);color:#fff;border:none;padding:.85rem;border-radius:6px;font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
 .co-confirm:disabled{opacity:.45;cursor:not-allowed}
-.p-btn:hover{background:var(--g)}
-.p-card.hot .p-btn{background:var(--g)}
-.p-card.hot .p-btn:hover{background:var(--g2)}
-.p-note{text-align:center;margin-top:1.25rem;font-size:.78rem;color:var(--muted)}
 .p-price-label{font-size:.65rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem}
 .p-price-label.introductory{color:var(--g2);margin-top:.5rem}
 .p-card.hot .p-price-label{color:rgba(255,255,255,.35)}
 .p-card.hot .p-price-label.introductory{color:var(--g)}
-.p-price-contact{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:700;color:var(--g);line-height:1.2;margin:.35rem 0 .5rem}
+.p-price-contact{font-family:'Space Grotesk',sans-serif;font-size:1.65rem;font-weight:700;color:var(--g);line-height:1.2;margin:.35rem 0 .5rem}
 a.p-price-contact{display:block;text-decoration:none;cursor:pointer}
 a.p-price-contact:hover{opacity:.85}
 .p-card.hot .p-price-contact{color:#fff}
-.p-annual{margin-top:.65rem}
 .setup-service{margin-top:1.5rem;background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.35rem 1.75rem}
 .setup-service-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;flex-wrap:wrap}
-.setup-service h3{font-family:'Playfair Display',serif;font-size:1.05rem;margin:0 0 .75rem}
+.setup-service h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin:0 0 .75rem}
 .setup-service-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .75rem;margin:0;padding:0}
 .setup-service-list li{font-size:.78rem;color:var(--muted);display:flex;align-items:flex-start;gap:.35rem}
 .setup-service-list li::before{content:'✓';color:var(--g);font-weight:700;flex-shrink:0}
@@ -279,34 +109,10 @@ a.p-price-contact:hover{opacity:.85}
 .setup-service-prices .p-price s{font-size:1rem}
 .setup-service .p-btn{padding:.65rem 1.1rem;font-size:.82rem;width:auto;display:inline-block}
 @media(max-width:700px){.setup-service-list{grid-template-columns:1fr}.setup-service-side{text-align:left;width:100%}.setup-service-prices .p-price-label,.setup-service-prices .p-price{justify-content:flex-start;text-align:left}}
- 
-/* ── FINAL CTA ── */
-.cta-fin{background:var(--ink);padding:4.5rem 0;text-align:center}
-.cta-fin h2{font-family:'Playfair Display',serif;font-size:2.8rem;color:#fff;line-height:1.15;margin-bottom:1rem;letter-spacing:-.02em}
-.cta-fin h2 em{color:var(--g);font-style:italic}
-.cta-fin p{color:rgba(255,255,255,.45);font-size:.95rem;margin-bottom:2rem;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.75}
-.cta-group{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap}
-.btn-w{background:#fff;color:var(--ink);padding:.85rem 2rem;border-radius:8px;font-size:.9rem;font-weight:600;transition:all .2s}
-.btn-w:hover{background:var(--g);color:#fff}
-.btn-outline-w{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.55);padding:.85rem 1.75rem;border-radius:8px;font-size:.9rem;font-weight:500;transition:all .2s}
-.btn-outline-w:hover{border-color:rgba(255,255,255,.5);color:#fff}
- 
-/* ── FOOTER ── */
-footer{background:#090907;padding:3rem 5vw;display:flex;flex-direction:column;align-items:center;gap:1.5rem;text-align:center}
-footer .f-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;display:flex;align-items:center;gap:.5rem;text-decoration:none}
-footer .f-logo svg{width:22px;height:22px;flex-shrink:0}
-footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem}
-footer .f-links a{font-size:.82rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
-footer .f-links a:hover{color:rgba(255,255,255,.7)}
-footer .f-pay{display:flex;justify-content:center;align-items:center;gap:1.5rem;flex-wrap:wrap}
-footer .f-pay .iyzico{font-size:.75rem;font-weight:600;color:var(--g);border:1.5px solid var(--g);padding:.2rem .6rem;border-radius:4px}
-footer p{font-size:.82rem;color:rgba(255,255,255,.35);margin:0}
-
-/* ── CONTACT CHOOSER ── */
 .contact-chooser{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(14,14,12,.55);opacity:0;visibility:hidden;transition:opacity .2s}
 .contact-chooser.open{opacity:1;visibility:visible}
 .contact-chooser-box{background:#fff;border-radius:14px;padding:1.5rem 1.35rem 1.25rem;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(14,14,12,.25);position:relative}
-.contact-chooser-box h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin:0 0 .35rem}
+.contact-chooser-box h3{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;margin:0 0 .35rem}
 .contact-chooser-box p{font-size:.82rem;color:var(--muted);margin:0 0 1rem;line-height:1.55}
 .contact-chooser-email{font-size:.88rem;font-weight:600;color:var(--g);word-break:break-all;margin-bottom:1rem}
 .contact-chooser-actions{display:flex;flex-direction:column;gap:.55rem}
@@ -315,192 +121,424 @@ footer p{font-size:.82rem;color:rgba(255,255,255,.35);margin:0}
 .contact-chooser-btn.primary:hover{background:var(--g2);border-color:var(--g2)}
 .contact-chooser-btn:hover{border-color:var(--g);color:var(--g)}
 .contact-chooser-close{position:absolute;top:.65rem;right:.75rem;background:none;border:none;font-size:1.4rem;line-height:1;color:var(--muted);cursor:pointer}
- 
-/* ── RESPONSIVE ── */
-@media(max-width:900px){
-  .h-trust{grid-template-columns:repeat(2,1fr)}
-  .hero{grid-template-columns:1fr;min-height:auto;padding:4rem 4%}
-  .hero-mock{display:none}
-  .hero h1{font-size:2.4rem}
-  .compare-grid,.feat-grid,.price-grid{grid-template-columns:1fr}
-  .pipe-track{grid-template-columns:1fr;padding:0 2rem}
-  .pipe-track::before{display:none}
-  .pipe-step{display:grid;grid-template-columns:56px 1fr;text-align:left;gap:1rem;align-items:start;margin-bottom:.5rem}
-  .pipe-icon{margin:0}
-  .pipe-connector{display:none}
-  .nav-mid{display:none}
-  .section-h{font-size:2rem}
-  .cta-fin h2{font-size:2.1rem}
+*{box-sizing:border-box;margin:0;padding:0}
+img{max-width:100%}
+/* ===== CliniPipes 5.0 — yeni görünüm (portal tasarım diliyle hizalı) ===== */
+:root{
+  --ink:#0B1B2B;--g:#0D9488;--g2:#0F766E;--g-dim:rgba(13,148,136,.10);
+  --cream:#F5F7FA;--off:#EEF2F6;--muted:#64748B;--border:rgba(11,27,43,.09);
+  --navy:#0B1B2B;--navy2:#132A40;--mint:#2DD4BF;--orange:#F97316;--amber:#FDBA74;
+  --text:#0F172A;--line:#E2E8F0;--r:16px;
 }
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.section-h,.p-price,.p-price-main span,.p-price-main-solo span,.p-price-contact,.cart-head h3,.co-head h3{font-family:'Space Grotesk','Inter',sans-serif!important;letter-spacing:-.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--g);margin-bottom:14px}
+.section-h{font-size:clamp(2rem,3.6vw,3rem);line-height:1.08;font-weight:700;color:var(--text);margin-bottom:16px}
+.section-h em{font-style:normal;color:var(--g)}
+.section-p{font-size:1.05rem;line-height:1.65;color:var(--muted);max-width:640px}
+.center{text-align:center}.center .section-p{margin:0 auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* NAV */
+nav.cp-nav{position:sticky;top:0;z-index:50;background:rgba(245,247,250,.86);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.cp-nav .in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:24px}
+.cp-logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:var(--text);text-decoration:none}
+.cp-logo svg{width:30px;height:30px;flex:none}
+.cp-nav .links{display:flex;gap:26px;margin-left:auto}
+.cp-nav .links a{font-size:.9rem;color:#334155;text-decoration:none;font-weight:500}
+.cp-nav .links a:hover{color:var(--g)}
+.cp-nav .new-dot{display:inline-block;font-size:.62rem;font-weight:700;background:var(--orange);color:#fff;border-radius:999px;padding:2px 6px;margin-left:5px;vertical-align:2px}
+.lang-btn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:600 .78rem 'Inter',sans-serif;cursor:pointer;color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:13px 20px;font:600 .95rem 'Inter',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{box-shadow:0 10px 24px -10px rgba(11,27,43,.55)}
+.btn-teal{background:var(--g);color:#fff}
+.btn-teal:hover{background:var(--g2)}
+.btn-line{background:#fff;color:var(--text);border-color:var(--line)}
+.btn-orange{background:var(--orange);color:#fff}
+.cp-nav .btn{padding:10px 16px;font-size:.86rem}
+
+/* HERO */
+.hero5{padding:72px 0 40px;position:relative;overflow:hidden}
+.hero5:before{content:"";position:absolute;inset:-40% -10% auto auto;width:900px;height:900px;background:radial-gradient(closest-side,rgba(45,212,191,.18),transparent 70%);pointer-events:none}
+.hero5 .grid{display:grid;grid-template-columns:1fr;gap:44px}
+.hero5 .copy{max-width:820px;margin:0 auto;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font-size:.82rem;font-weight:500;color:#334155;margin-bottom:22px;text-decoration:none}
+.pill b{white-space:nowrap;background:var(--navy);color:var(--mint);border-radius:999px;padding:3px 9px;font-size:.72rem;letter-spacing:.03em}
+.hero5 h1{font-size:clamp(2.4rem,5.4vw,4.3rem);line-height:1.02;font-weight:700;color:var(--text);margin-bottom:20px}
+.hero5 h1 em{font-style:normal;background:linear-gradient(90deg,var(--g),#14B8A6 60%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero5 .lead{font-size:1.15rem;line-height:1.65;color:#475569;max-width:680px;margin:0 auto 28px}
+.hero5 .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero5 .note{font-size:.8rem;color:var(--muted);margin-top:12px}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:30px}
+.trust>span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.8rem;color:#475569}
+.trust b{color:var(--text);font-family:'Space Grotesk',sans-serif;margin-right:4px}
+.stage{position:relative;max-width:1120px;margin:0 auto}
+.frame{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 80px -40px rgba(11,27,43,.45),0 2px 6px rgba(11,27,43,.05);overflow:hidden}
+.frame-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#F8FAFC}
+.frame-bar i{width:10px;height:10px;border-radius:50%;background:#E2E8F0;display:block}
+.frame-bar span{margin-left:12px;font-size:.72rem;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px}
+.frame img{display:block;width:100%;height:auto}
+.phone{position:absolute;right:-18px;bottom:-34px;width:228px;border-radius:34px;background:var(--navy);padding:9px;box-shadow:0 30px 60px -20px rgba(11,27,43,.6)}
+.phone img{display:block;width:100%;height:auto;border-radius:26px}
+
+/* QUESTIONS */
+.qs{padding:88px 0 40px}
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.q{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.q .k{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;color:var(--text);margin-bottom:10px;line-height:1.25}
+.q p{color:var(--muted);font-size:.95rem;line-height:1.6}
+.q .where{display:inline-block;margin-top:14px;font-size:.76rem;font-weight:600;color:var(--g);background:var(--g-dim);border-radius:999px;padding:4px 10px}
+.q.dark{background:var(--navy);border-color:var(--navy)}
+.q.dark .k{color:#fff}.q.dark p{color:#94A3B8}.q.dark .where{background:rgba(45,212,191,.12);color:var(--mint)}
+
+/* NEW UI SHOWCASE */
+.ui5{background:var(--navy);color:#fff;border-radius:32px;margin:40px 16px;padding:96px 0}
+.ui5 .section-h{color:#fff}.ui5 .section-h em{color:var(--mint)}
+.ui5 .section-p{color:#94A3B8}
+.ui5 .eyebrow{color:var(--mint)}
+.changes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 44px}
+.chg{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:18px}
+.chg .ic{width:34px;height:34px;border-radius:10px;background:rgba(45,212,191,.12);color:var(--mint);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.chg .ic svg{width:18px;height:18px}
+.chg h4{font-size:1rem;margin-bottom:6px;color:#fff}
+.chg p{font-size:.85rem;line-height:1.55;color:#94A3B8}
+.demo-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.demo-tab{cursor:pointer;border-radius:999px;padding:9px 15px;font-size:.85rem;font-weight:600;color:#CBD5E1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);transition:background .15s,color .15s}
+.demo-tab:hover{color:#fff}
+.demo-tab.on{background:var(--mint);color:var(--navy);border-color:var(--mint)}
+.demo-frame{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.demo-scroll{position:relative}
+.demo-panel{display:none}
+.demo-panel.on{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.demo-panel img{display:block;width:100%;height:auto}
+.demo-panel.phone-panel{background:linear-gradient(135deg,#E6FFFA,#F1F5F9);padding:36px 0}
+.demo-panel.phone-panel img{width:300px;height:auto;margin:0 auto;border-radius:34px;border:9px solid var(--navy);box-shadow:0 30px 60px -20px rgba(11,27,43,.5)}
+.demo-cap{margin-top:16px;display:flex;gap:12px;align-items:flex-start;color:#CBD5E1;font-size:.95rem;line-height:1.6;min-height:3.2em}
+.demo-cap b{color:#fff}
+
+/* FLOW */
+.flow-track{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:44px;counter-reset:st}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px;position:relative}
+.step:before{counter-increment:st;content:counter(st,decimal-leading-zero);font:700 .78rem 'Space Grotesk',sans-serif;color:var(--g);display:block;margin-bottom:10px}
+.step .bar{height:6px;border-radius:6px;background:var(--line);margin-bottom:14px;overflow:hidden}
+.step .bar i{display:block;height:100%;background:var(--g);border-radius:6px}
+.step h4{font-size:1rem;margin-bottom:6px;color:var(--text)}
+.step p{font-size:.84rem;line-height:1.55;color:var(--muted)}
+.step.hot .bar i{background:var(--orange)}
+.flow-note{margin-top:18px;font-size:.88rem;color:var(--muted)}
+
+/* FEATURES */
+.features5{padding-top:40px}
+.f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.f{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
+.f .ic{width:40px;height:40px;border-radius:12px;background:var(--g-dim);color:var(--g);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.f .ic svg{width:20px;height:20px}
+.f h3{font-size:1.08rem;margin-bottom:8px;color:var(--text)}
+.f p{font-size:.9rem;line-height:1.6;color:var(--muted)}
+.tag-pro{position:absolute;top:20px;right:20px;font-size:.66rem;font-weight:700;letter-spacing:.05em;background:var(--navy);color:var(--mint);border-radius:999px;padding:4px 8px}
+.tag-beta{background:#FFF7ED;color:#C2410C}
+
+/* SECURITY */
+.sec5 .grid2{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.s-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.s-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.s-item h4{font-size:.98rem;margin-bottom:6px;color:var(--text);display:flex;gap:8px;align-items:center}
+.s-item h4:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);flex:none}
+.s-item p{font-size:.86rem;line-height:1.55;color:var(--muted)}
+.sec5 .role{margin-top:22px;font-size:.9rem;color:#475569;background:#fff;border:1px dashed #CBD5E1;border-radius:12px;padding:14px 16px;line-height:1.6}
+.sec5 .role a{color:var(--g);font-weight:600}
+
+/* PRICING (yapı korunur, görünüm yenilenir) */
+.pricing{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
+.p-card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;position:relative}
+.p-card.hot{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 30px 60px -30px rgba(11,27,43,.6)}
+.p-tag{font:700 1.2rem 'Space Grotesk',sans-serif;display:block;margin-bottom:4px}
+.p-desc{font-size:.88rem;color:var(--muted)}
+.p-card.hot .p-desc{color:#94A3B8}
+.hot-label{position:absolute;top:-12px;left:28px;background:var(--mint);color:var(--navy);font-size:.68rem;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:5px 10px}
+.p-divider{height:1px;background:var(--line);margin:14px 0 16px}
+.p-card.hot .p-divider{background:rgba(255,255,255,.1)}
+.p-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px;flex:1}
+.p-list li{font-size:.88rem;line-height:1.45;display:flex;gap:9px;color:#334155}
+.p-list li:before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--g-dim) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.9' fill='none' stroke='%230D9488' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.p-card.hot .p-list li{color:#E2E8F0}
+.p-card.hot .p-list li:before{background-color:rgba(45,212,191,.15)}
+.p-btn{display:block;width:100%;text-align:center;background:var(--navy);color:#fff;border:none;border-radius:12px;padding:13px;font:600 .92rem 'Inter',sans-serif;cursor:pointer;text-decoration:none}
+.p-card.hot .p-btn{background:var(--mint);color:var(--navy)}
+.trial-box{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(90deg,#ECFDF5,#F0FDFA);border:1px solid #A7F3D0;border-radius:16px;padding:18px 22px;margin-top:28px}
+.trial-box p{font-size:.95rem;color:#065F46;margin:0}
+.trial-box p b{font-family:'Space Grotesk',sans-serif}
+
+/* FAQ */
+.faq-list{max-width:820px;margin:36px auto 0}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq-q{cursor:pointer;padding:18px 22px;font-weight:600;font-size:1rem;display:flex;justify-content:space-between;gap:16px;color:var(--text)}
+.faq-q:after{content:"+";font-size:1.3rem;line-height:1;color:var(--g);transition:transform .2s}
+.faq-item.open .faq-q:after{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 22px 18px;color:#475569;font-size:.93rem;line-height:1.65}
+.faq-item.open .faq-a{display:block}
+.faq-more{text-align:center;margin-top:18px}.faq-more a{color:var(--g);font-weight:600;text-decoration:none}
+
+/* CTA */
+.cta-fin{padding:40px 0 100px}
+.cta-box{background:var(--navy);border-radius:28px;padding:64px 32px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.cta-box:after{content:"";position:absolute;left:50%;top:-60%;width:700px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(45,212,191,.18),transparent);pointer-events:none}
+.cta-box .section-h{color:#fff;position:relative}.cta-box .section-h em{color:var(--mint)}
+.cta-box p{color:#94A3B8;max-width:560px;margin:0 auto 26px;line-height:1.6;position:relative}
+.cta-box .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.cta-box .eyebrow{color:var(--mint);position:relative}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);background:#fff;padding:40px 24px;text-align:center}
+footer .f-logo{display:inline-flex;align-items:center;gap:8px;font:700 1.05rem 'Space Grotesk',sans-serif;color:var(--text);text-decoration:none;margin-bottom:18px}
+footer .f-logo svg{width:24px;height:24px}
+footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:18px}
+footer .f-links a{font-size:.8rem;color:var(--muted);text-decoration:none}
+footer .f-links a:hover{color:var(--g)}
+footer .f-pay{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:12px}
+footer .iyzico{font-size:.75rem;color:var(--muted)}
+footer>p{font-size:.75rem;color:#94A3B8}
+.cart-fab{background:var(--navy)!important}
+.cart-count{color:var(--navy)!important}
+.introductory-strip{background:var(--navy)!important;color:var(--mint)!important}
+
+@media(max-width:1020px){
+  .flow-track{grid-template-columns:repeat(3,1fr)}
+  .changes{grid-template-columns:repeat(2,1fr)}
+  .q-grid{grid-template-columns:1fr}
+  .sec5 .grid2{grid-template-columns:1fr;gap:28px}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .price-grid{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
+  .phone{width:170px;right:-6px;bottom:-24px}
+}
+@media(max-width:720px){
+  section{padding:64px 0}
+  .cp-nav .links{display:none}
+  .cp-nav .in{gap:12px}.cp-nav .in .btn{margin-left:auto}
+  .flow-track{grid-template-columns:1fr 1fr}
+  .changes{grid-template-columns:1fr}
+  .s-list{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .trial-box .btn{width:100%;justify-content:center}
+  .ui5{margin:24px 8px;border-radius:22px;padding:64px 0}
+  .phone{display:none}
+  .demo-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+  .demo-tab{white-space:nowrap}
+}
+
+.p-card.hot .p-price-main span,.p-card.hot .p-price-contact{color:var(--mint)!important}
+.p-price-main span,.p-price-main-solo span{font-size:2.4rem!important}
+.p-price-main span.p-per,.p-price-main-solo span.p-per{font:500 .85rem 'Inter',sans-serif!important;color:var(--muted)!important}
+.p-card.hot .p-price-main span.p-per{color:#94A3B8!important}
+.p-yr{background:var(--g-dim)!important;color:var(--g2)!important}
+.p-card.hot .p-yr{background:rgba(45,212,191,.12)!important;color:var(--mint)!important}
+.setup-service-compact{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
- 
-<!-- PROMO STRIP -->
 <div class="introductory-strip" id="introductoryStrip" style="display:none">Tanıtım fiyatı geçerli</div>
- 
+
 <!-- NAV -->
-<nav>
-  <div class="logo"><span class="logo-mark">✦</span> clini<span style="color:var(--g)">pipes</span></div>
-  <div class="nav-mid">
-    <a href="#demo" data-tr="Sistem" data-en="Product">Sistem</a>
-    <a href="#fiyat" data-tr="Fiyatlandırma" data-en="Pricing">Fiyatlandırma</a>
-    <a href="/sss.html" data-tr="SSS" data-en="FAQ">SSS</a>
-  </div>
-  <div class="nav-r">
+<nav class="cp-nav">
+  <div class="in">
+    <a href="/" class="cp-logo" aria-label="CliniPipes">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0D9488"/><path d="M43 19.5 A16 16 0 1 0 43 44.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><circle cx="47.5" cy="32" r="4.6" fill="#fff"/></svg>
+      CliniPipes
+    </a>
+    <div class="links">
+      <a href="#yeni-arayuz"><span data-tr="Yeni arayüz" data-en="New interface">Yeni arayüz</span><span class="new-dot">5.0</span></a>
+      <a href="#akis" data-tr="Hasta akışı" data-en="Patient flow">Hasta akışı</a>
+      <a href="#ozellikler" data-tr="Özellikler" data-en="Features">Özellikler</a>
+      <a href="#fiyat" data-tr="Fiyatlandırma" data-en="Pricing">Fiyatlandırma</a>
+      <a href="#sss" data-tr="SSS" data-en="FAQ">SSS</a>
+    </div>
     <button class="lang-btn" onclick="toggleLang()">EN</button>
-    <a href="#fiyat" class="nav-cta" data-tr="Hemen Başlayın" data-en="Get Started">Hemen Başlayın</a>
+    <a href="#fiyat" class="btn btn-dark" data-tr="Ücretsiz deneyin" data-en="Start free trial">Ücretsiz deneyin</a>
   </div>
 </nav>
- 
-<!-- HERO -->
-<section class="hero">
-  <div class="reveal">
-    <div class="h-eyebrow" data-tr="Sağlık Turizmi Klinikleri İçin" data-en="For Health Tourism Clinics">Sağlık Turizmi Klinikleri İçin</div>
-    <h1 data-tr="Gelen her hasta talebini,<br><em>onaylı satışa</em> dönüştürün." data-en="Turn every patient inquiry<br>into an <em>approved sale.</em>">
-      Gelen her hasta talebini,<br><em>onaylı satışa</em> dönüştürün.
-    </h1>
-    <p class="hero-desc" data-tr="Lead formundan PDF teklife — hasta takibi tek panelde. WhatsApp ve Excel karmaşasına gerek yok." data-en="From lead form to PDF quote — patient tracking in one panel. No WhatsApp and Excel chaos.">
-      Lead formundan PDF teklife — hasta takibi tek panelde. WhatsApp ve Excel karmaşasına gerek yok.
-    </p>
-    <div class="h-actions">
-      <a href="#fiyat" class="btn-g" data-tr="Plan Seçin →" data-en="Choose Your Plan →">Plan Seçin →</a>
-      <a href="#demo" class="btn-ghost-w" data-tr="Sistemi görün ↓" data-en="See the product ↓">Sistemi görün ↓</a>
-    </div>
-    <div class="h-trust">
-      <div class="h-trust-item"><span class="trust-val">1 gün</span><span class="trust-lbl" data-tr="kurulum" data-en="setup">kurulum</span></div>
-      <div class="h-trust-item"><span class="trust-val">KVKK</span><span class="trust-lbl" data-tr="& GDPR uyumlu" data-en="& GDPR compliant">& GDPR uyumlu</span></div>
-      <div class="h-trust-item"><span class="trust-val">EN · TR · DE</span><span class="trust-lbl" data-tr="form & PDF" data-en="form & PDF">form & PDF</span></div>
-    </div>
-  </div>
-  <div class="hero-mock reveal" style="transition-delay:.2s">
-    <div class="mock-bar">
-      <div class="mock-dot" style="background:#ff5f57"></div>
-      <div class="mock-dot" style="background:#febc2e"></div>
-      <div class="mock-dot" style="background:#28c840"></div>
-      <span class="mock-bar-title">CliniPipes — Yönetim Paneli</span>
-    </div>
-    <div class="mock-sidebar">
-      <div class="mock-nav">
-        <div class="mock-nav-item active">📊 <span>Panel</span></div>
-        <div class="mock-nav-item">🎯 <span>Satış</span></div>
-        <div class="mock-nav-item">🩺 <span>Doktor</span></div>
-      </div>
-      <div class="mock-content">
-        <div class="mock-kpi-row" id="hm-kpis">
-          <div class="mock-kpi"><span class="mock-kpi-v">24</span><div class="mock-kpi-l">Bu ay lead</div></div>
-          <div class="mock-kpi"><span class="mock-kpi-v">14</span><div class="mock-kpi-l">Teklif verildi</div></div>
-          <div class="mock-kpi"><span class="mock-kpi-v" style="color:var(--g)">9</span><div class="mock-kpi-l">Onaylandı</div></div>
-        </div>
-        <div id="hm-rows">
-          <div class="mock-table-row" style="padding-bottom:.35rem;margin-bottom:.2rem">
-            <div style="font-size:.62rem;color:rgba(255,255,255,.2);font-weight:600;letter-spacing:.05em">HASTA</div>
-            <div style="font-size:.62rem;color:rgba(255,255,255,.2);font-weight:600">DURUM</div>
-            <div style="font-size:.62rem;color:rgba(255,255,255,.2);font-weight:600;text-align:right">TEKLİF</div>
-          </div>
-          <div class="mock-table-row">
-            <div><div class="patient-n">Emma Fischer</div><div class="patient-c">🇩🇪 Diş implant</div></div>
-            <div><span class="mock-tag tag-ok">Onaylandı</span></div>
-            <div class="mock-amt">€4.200</div>
-          </div>
-          <div class="mock-table-row">
-            <div><div class="patient-n">James Okafor</div><div class="patient-c">🇬🇧 Saç ekimi</div></div>
-            <div><span class="mock-tag tag-p">Teklif Verildi</span></div>
-            <div class="mock-amt">€2.800</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
- 
 
-<!-- FEATURES -->
-<section class="features" id="ozellikler">
-  <div class="wrap">
-    <div class="reveal text-center" style="text-align:center">
-      <div class="eyebrow" style="justify-content:center;display:flex" data-tr="Özellikler" data-en="Features">Özellikler</div>
-      <h2 class="section-h" data-tr="Her şey<br><em>tek platformda</em>" data-en="Everything in<br><em>one platform</em>">Her şey<br><em>tek platformda</em></h2>
-      <p class="section-p" data-tr="Kliniklerin ihtiyaç duyduğu tüm araçlar, entegrasyonlar dahil." data-en="All the tools clinics need, integrations included.">Kliniklerin ihtiyaç duyduğu tüm araçlar, entegrasyonlar dahil.</p>
+<!-- HERO -->
+<section class="hero5">
+  <div class="wrap grid">
+    <div class="copy reveal">
+      <a href="#yeni-arayuz" class="pill"><b>YENİ · 5.0</b><span data-tr="CliniPipes baştan tasarlandı — yeni arayüzü görün" data-en="CliniPipes, redesigned — see the new interface">CliniPipes baştan tasarlandı — yeni arayüzü görün</span></a>
+      <h1 data-tr="Reklamdan kaporaya,<br><em>her hasta tek ekranda.</em>" data-en="From ad to deposit,<br><em>every patient on one screen.</em>">Reklamdan kaporaya,<br><em>her hasta tek ekranda.</em></h1>
+      <p class="lead" data-tr="Sağlık turizmi kliniklerine özel hasta ve satış sistemi. Hangi reklamın kapora getirdiğini, hangi hastanın kimde beklediğini ve masada ne kadar teklif olduğunu tek bakışta görürsünüz." data-en="A patient and sales system built for health tourism clinics. See which ad brings deposits, which patient is waiting on whom, and how much is still on the table — at a glance.">Sağlık turizmi kliniklerine özel hasta ve satış sistemi. Hangi reklamın kapora getirdiğini, hangi hastanın kimde beklediğini ve masada ne kadar teklif olduğunu tek bakışta görürsünüz.</p>
+      <div class="acts">
+        <button type="button" class="btn btn-teal" onclick="startTrial()" data-tr="14 gün ücretsiz deneyin →" data-en="Try free for 14 days →">14 gün ücretsiz deneyin →</button>
+        <a href="#yeni-arayuz" class="btn btn-line" data-tr="Yeni arayüzü görün ↓" data-en="See the new interface ↓">Yeni arayüzü görün ↓</a>
+      </div>
+      <div class="note" data-tr="Pro planın tamamı açık · kredi kartı gerekmez" data-en="Full Pro plan unlocked · no credit card required">Pro planın tamamı açık · kredi kartı gerekmez</div>
+      <div class="trust">
+        <span><b>TR · EN</b><span data-tr="uygulama dili" data-en="app language">uygulama dili</span></span>
+        <span><b>EN · TR · DE</b><span data-tr="hasta formu" data-en="patient form">hasta formu</span></span>
+        <span><b>AES-256</b><span data-tr="klinik başına şifreleme" data-en="per-clinic encryption">klinik başına şifreleme</span></span>
+        <span><b>Web · iOS · Android</b><span data-tr="anlık bildirim" data-en="push alerts">anlık bildirim</span></span>
+      </div>
     </div>
-    <div class="feat-grid reveal">
-      <div class="feat-card">
-        <div class="feat-icon">📱</div>
-        <h3 data-tr="Mobil Uygulama" data-en="Mobile App">Mobil Uygulama</h3>
-        <p data-tr="Telefona yükle, her yerden hastalarını takip et. Tam ekran deneyim." data-en="Install on your phone, track patients from anywhere.">Telefona yükle, her yerden hastalarını takip et. Tam ekran deneyim.</p>
+    <div class="stage reveal" style="transition-delay:.15s">
+      <div class="frame">
+        <div class="frame-bar"><i></i><i></i><i></i><span data-tr="CliniPipes — Bugün" data-en="CliniPipes — Today">CliniPipes — Bugün</span></div>
+        <img src="/demo/v5/bugun-tr.webp" data-img-tr="/demo/v5/bugun-tr.webp" data-img-en="/demo/v5/bugun-en.webp" width="1440" height="900" alt="CliniPipes yönetici ekranı: reklam harcaması, lead, teklif, kapora ve hasta yolculuğu">
       </div>
-      <div class="feat-card">
-        <div class="feat-icon">📘</div>
-        <h3 data-tr="Facebook & Instagram Lead Ads" data-en="Facebook & Instagram Lead Ads">Facebook & Instagram Lead Ads</h3>
-        <p data-tr="Tek tıkla Facebook'u bağla. Reklamlardan gelen lead'ler otomatik pipeline'a düşer." data-en="Connect Facebook in one click. Leads from ads flow into your pipeline.">Tek tıkla Facebook'u bağla. Reklamlardan gelen lead'ler otomatik pipeline'a düşer.</p>
+      <div class="phone"><img src="/demo/v5/mobil-tr.webp" data-img-tr="/demo/v5/mobil-tr.webp" data-img-en="/demo/v5/mobil-en.webp" width="780" height="1688" alt="CliniPipes telefonda: sıradaki işler" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- YÖNETİCİ SORULARI -->
+<section class="qs">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow" data-tr="Klinik yöneticisi için" data-en="For clinic owners">Klinik yöneticisi için</div>
+      <h2 class="section-h" data-tr="Üç soru,<br><em>üç ekran.</em>" data-en="Three questions,<br><em>three screens.</em>">Üç soru,<br><em>üç ekran.</em></h2>
+      <p class="section-p" data-tr="Sağlık turizminde büyümeyi belirleyen sorular bellidir. CliniPipes bunları tahmine değil, kayda bağlar." data-en="The questions that drive growth in health tourism are well known. CliniPipes answers them from records, not guesswork.">Sağlık turizminde büyümeyi belirleyen sorular bellidir. CliniPipes bunları tahmine değil, kayda bağlar.</p>
+    </div>
+    <div class="q-grid reveal">
+      <div class="q dark">
+        <div class="k" data-tr="Hangi reklam gerçekten kapora getiriyor?" data-en="Which ad actually brings deposits?">Hangi reklam gerçekten kapora getiriyor?</div>
+        <p data-tr="Harcama → lead → teklif → kapora zinciri kampanya bazında izlenir. Kapora başına maliyet ve reklamın geri dönüşü otomatik hesaplanır." data-en="Spend → lead → proposal → deposit is tracked per campaign. Cost per deposit and return on ad spend are calculated automatically.">Harcama → lead → teklif → kapora zinciri kampanya bazında izlenir. Kapora başına maliyet ve reklamın geri dönüşü otomatik hesaplanır.</p>
+        <span class="where" data-tr="Para akışı" data-en="Money flow">Para akışı</span>
       </div>
-      <div class="feat-card">
-        <div class="feat-icon">💬</div>
-        <h3 data-tr="WhatsApp Yazışma" data-en="WhatsApp Messaging">WhatsApp Yazışma</h3>
-        <p data-tr="Hasta kartından çıkmadan WhatsApp mesajı gönder ve al. Yazışma geçmişi kayıtlı." data-en="Send and receive WhatsApp messages from the patient card. Full history saved.">Hasta kartından çıkmadan WhatsApp mesajı gönder ve al. Yazışma geçmişi kayıtlı.</p>
+      <div class="q">
+        <div class="k" data-tr="Şu an hangi hasta bekliyor, kimde?" data-en="Which patient is waiting right now — and on whom?">Şu an hangi hasta bekliyor, kimde?</div>
+        <p data-tr="Her hastanın adımı, hedef süresi ve gecikmesi görünür. Sıra otomatik oluşur; geciken hasta tek dokunuşla başka satışçıya aktarılır." data-en="Every patient's step, target time and delay is visible. The queue orders itself; an overdue patient is reassigned with one tap.">Her hastanın adımı, hedef süresi ve gecikmesi görünür. Sıra otomatik oluşur; geciken hasta tek dokunuşla başka satışçıya aktarılır.</p>
+        <span class="where" data-tr="Kuyruk · Görevler" data-en="Queue · Tasks">Kuyruk · Görevler</span>
       </div>
-      <div class="feat-card">
-        <div class="feat-icon">📋</div>
-        <h3 data-tr="Hasta Formu & PDF Teklif" data-en="Patient Form & PDF Quote">Hasta Formu & PDF Teklif</h3>
-        <p data-tr="Çok dilli hasta formu, otomatik PDF teklif oluşturma, e-posta ile gönderim." data-en="Multilingual patient form, automatic PDF quote, send via email.">Çok dilli hasta formu, otomatik PDF teklif oluşturma, e-posta ile gönderim.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">📊</div>
-        <h3 data-tr="Satış Pipeline & SLA" data-en="Sales Pipeline & SLA">Satış Pipeline & SLA</h3>
-        <p data-tr="Sürükle-bırak pipeline, SLA takibi, satışçı performans raporu." data-en="Drag-and-drop pipeline, SLA tracking, performance reports.">Sürükle-bırak pipeline, SLA takibi, satışçı performans raporu.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">🩺</div>
-        <h3 data-tr="Doktor İş Akışı" data-en="Doctor Workflow">Doktor İş Akışı</h3>
-        <p data-tr="Doktor kendi panelinden değerlendirme yapar, tedavi planlar, satışa iletir." data-en="Doctor evaluates, plans treatment, passes to sales.">Doktor kendi panelinden değerlendirme yapar, tedavi planlar, satışa iletir.</p>
+      <div class="q">
+        <div class="k" data-tr="Masada ne kadar para var?" data-en="How much money is still on the table?">Masada ne kadar para var?</div>
+        <p data-tr="Gönderilmiş ama kaporası alınmamış tekliflerin toplamı ve kaç gündür yanıtsız kaldıkları tek kartta. Takibe alınacak hastalar listelenir." data-en="The total of sent proposals without a deposit, and how long each has gone unanswered, on a single card — with the patients to follow up listed.">Gönderilmiş ama kaporası alınmamış tekliflerin toplamı ve kaç gündür yanıtsız kaldıkları tek kartta. Takibe alınacak hastalar listelenir.</p>
+        <span class="where" data-tr="Satışlar" data-en="Sales">Satışlar</span>
       </div>
     </div>
   </div>
 </section>
- 
-<!-- DEMO -->
-<section class="demo" id="demo">
+
+<!-- YENİ ARAYÜZ -->
+<section class="ui5 demo" id="yeni-arayuz">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow" data-tr="Sistem" data-en="Product">Sistem</div>
-      <h2 class="section-h" data-tr="Tek panelde<br><em>lead → teklif</em>" data-en="One panel<br><em>lead → quote</em>">Tek panelde<br><em>lead → teklif</em></h2>
-      <p class="section-p" data-tr="Canlı CliniPipes arayüzünden ekran görüntüleri." data-en="Screenshots from the live CliniPipes interface.">Canlı CliniPipes arayüzünden ekran görüntüleri.</p>
+      <div class="eyebrow" data-tr="Yeni arayüz · CliniPipes 5.0" data-en="New interface · CliniPipes 5.0">Yeni arayüz · CliniPipes 5.0</div>
+      <h2 class="section-h" data-tr="Daha az menü,<br><em>daha net iş.</em>" data-en="Fewer menus,<br><em>clearer work.</em>">Daha az menü,<br><em>daha net iş.</em></h2>
+      <p class="section-p" data-tr="CliniPipes 5.0 ile arayüz baştan tasarlandı. Ekip ekranı açtığında ne yapacağını görür; yönetici ise süreci rapor beklemeden izler." data-en="With CliniPipes 5.0 the interface was rebuilt from scratch. Your team opens the screen and sees what to do next; owners follow the process without waiting for reports.">CliniPipes 5.0 ile arayüz baştan tasarlandı. Ekip ekranı açtığında ne yapacağını görür; yönetici ise süreci rapor beklemeden izler.</p>
     </div>
-    <div class="demo-tabs reveal">
-      <div class="demo-tab on" data-demo="dashboard" onclick="setTab(this)" data-tr="Panel" data-en="Dashboard">Panel</div>
-      <div class="demo-tab" data-demo="sales" onclick="setTab(this)" data-tr="Pipeline" data-en="Pipeline">Pipeline</div>
-      <div class="demo-tab" data-demo="pdf" onclick="setTab(this)" data-tr="PDF Teklif" data-en="PDF Quote">PDF Teklif</div>
+    <div class="changes reveal">
+      <div class="chg"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div><h4 data-tr="İkon menü ve ⌘K" data-en="Icon menu and ⌘K">İkon menü ve ⌘K</h4><p data-tr="Hasta adı, telefon ya da sayfa — komut çubuğundan saniyeler içinde açılır." data-en="Patient name, phone or page — opened in seconds from the command bar.">Hasta adı, telefon ya da sayfa — komut çubuğundan saniyeler içinde açılır.</p></div>
+      <div class="chg"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4M10 12h4M17 12h4"/></svg></div><h4 data-tr="Her hastanın kendi borusu" data-en="A pipe for every patient">Her hastanın kendi borusu</h4><p data-tr="Adım çubuğu, hedef süre ve gecikme her satırda. Turuncu adım: gecikti demek." data-en="Step bar, target time and delay on every row. An orange step means overdue.">Adım çubuğu, hedef süre ve gecikme her satırda. Turuncu adım: gecikti demek.</p></div>
+      <div class="chg"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg></div><h4 data-tr="Sıcak · ılık · soğuk" data-en="Hot · warm · cold">Sıcak · ılık · soğuk</h4><p data-tr="İlgi yüzdesi ve pazarlık rozeti; önce kimin aranacağı netleşir." data-en="Interest score and negotiation badge make it clear who to call first.">İlgi yüzdesi ve pazarlık rozeti; önce kimin aranacağı netleşir.</p></div>
+      <div class="chg"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><h4 data-tr="Telefon için tasarlandı" data-en="Designed for the phone">Telefon için tasarlandı</h4><p data-tr="Alt menü, tek dokunuşla arama ve WhatsApp; uygulama kapalıyken de yeni lead bildirimi." data-en="Bottom tab bar, one-tap call and WhatsApp; new-lead alerts even when the app is closed.">Alt menü, tek dokunuşla arama ve WhatsApp; uygulama kapalıyken de yeni lead bildirimi.</p></div>
+    </div>
+
+    <div class="demo-tabs reveal" role="tablist">
+      <div class="demo-tab on" data-demo="bugun" onclick="setTab(this)" data-tr="Bugün" data-en="Today">Bugün</div>
+      <div class="demo-tab" data-demo="para-akisi" onclick="setTab(this)" data-tr="Para akışı" data-en="Money flow">Para akışı</div>
+      <div class="demo-tab" data-demo="kuyruk" onclick="setTab(this)" data-tr="Hasta kuyruğu" data-en="Patient queue">Hasta kuyruğu</div>
+      <div class="demo-tab" data-demo="pano" onclick="setTab(this)" data-tr="Pano" data-en="Board">Pano</div>
+      <div class="demo-tab" data-demo="sema" onclick="setTab(this)" data-tr="Diş şeması" data-en="Dental chart">Diş şeması</div>
+      <div class="demo-tab" data-demo="teklif" onclick="setTab(this)" data-tr="Teklif PDF" data-en="Proposal PDF">Teklif PDF</div>
+      <div class="demo-tab" data-demo="satislar" onclick="setTab(this)" data-tr="Satışlar" data-en="Sales">Satışlar</div>
+      <div class="demo-tab" data-demo="gorevler" onclick="setTab(this)" data-tr="Ekip görevleri" data-en="Team tasks">Ekip görevleri</div>
+      <div class="demo-tab" data-demo="mobil" onclick="setTab(this)" data-tr="Telefon" data-en="Phone">Telefon</div>
     </div>
     <div class="demo-frame reveal">
       <div class="demo-scroll">
-      <div class="demo-panel on" data-demo="dashboard">
-        <img src="/demo/dashboard.png?v=14" alt="CliniPipes Yönetim Paneli" loading="lazy">
+        <div class="demo-panel on" data-demo="bugun"><img src="/demo/v5/bugun-tr.webp" data-img-tr="/demo/v5/bugun-tr.webp" data-img-en="/demo/v5/bugun-en.webp" width="1440" height="900" alt="Bugün ekranı" loading="lazy"></div>
+        <div class="demo-panel" data-demo="para-akisi"><img src="/demo/v5/para-akisi-tr.webp" data-img-tr="/demo/v5/para-akisi-tr.webp" data-img-en="/demo/v5/para-akisi-en.webp" width="1440" height="900" alt="Para akışı" loading="lazy"></div>
+        <div class="demo-panel" data-demo="kuyruk"><img src="/demo/v5/kuyruk-tr.webp" data-img-tr="/demo/v5/kuyruk-tr.webp" data-img-en="/demo/v5/kuyruk-en.webp" width="1440" height="900" alt="Hasta kuyruğu" loading="lazy"></div>
+        <div class="demo-panel" data-demo="pano"><img src="/demo/v5/pano-tr.webp" data-img-tr="/demo/v5/pano-tr.webp" data-img-en="/demo/v5/pano-en.webp" width="1440" height="900" alt="Pano görünümü" loading="lazy"></div>
+        <div class="demo-panel" data-demo="sema"><img src="/demo/v5/sema-tr.webp" data-img-tr="/demo/v5/sema-tr.webp" data-img-en="/demo/v5/sema-en.webp" width="1440" height="900" alt="Diş şeması ve ön teklif" loading="lazy"></div>
+        <div class="demo-panel" data-demo="teklif"><img src="/demo/v5/teklif-tr.webp" data-img-tr="/demo/v5/teklif-tr.webp" data-img-en="/demo/v5/teklif-en.webp" width="1440" height="900" alt="Tedavi teklifi PDF" loading="lazy"></div>
+        <div class="demo-panel" data-demo="satislar"><img src="/demo/v5/satislar-tr.webp" data-img-tr="/demo/v5/satislar-tr.webp" data-img-en="/demo/v5/satislar-en.webp" width="1440" height="900" alt="Satışlar" loading="lazy"></div>
+        <div class="demo-panel" data-demo="gorevler"><img src="/demo/v5/gorevler-tr.webp" data-img-tr="/demo/v5/gorevler-tr.webp" data-img-en="/demo/v5/gorevler-en.webp" width="1440" height="900" alt="Ekip görevleri" loading="lazy"></div>
+        <div class="demo-panel phone-panel" data-demo="mobil"><img src="/demo/v5/mobil-tr.webp" data-img-tr="/demo/v5/mobil-tr.webp" data-img-en="/demo/v5/mobil-en.webp" width="780" height="1688" alt="Telefonda sıradaki işler" loading="lazy"></div>
       </div>
-      <div class="demo-panel" data-demo="sales">
-        <img src="/demo/sales.png?v=14" alt="Satış Pipeline" loading="lazy">
-      </div>
-      <div class="demo-panel" data-demo="pdf">
-        <img src="/demo/pdf.png?v=14" alt="PDF Teklif" loading="lazy">
-      </div>
-      </div>
-      <div class="demo-cap demo-cap-active" data-tr="Kaydırarak tüm ekranı görüntüleyin." data-en="Scroll to view the full screen.">Kaydırarak tüm ekranı görüntüleyin.</div>
+    </div>
+    <div class="demo-cap" id="demoCap"></div>
+  </div>
+</section>
+
+<!-- HASTA AKIŞI -->
+<section id="akis">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-tr="Hasta akışı" data-en="Patient flow">Hasta akışı</div>
+      <h2 class="section-h" data-tr="İlk mesajdan<br><em>kliniğe gelişe kadar.</em>" data-en="From the first message<br><em>to arrival at the clinic.</em>">İlk mesajdan<br><em>kliniğe gelişe kadar.</em></h2>
+      <p class="section-p" data-tr="Yönetici, satış / hasta koordinatörü ve doktor aynı hasta üzerinde kendi ekranıyla çalışır. Her adım kayda geçer, hiçbir hasta arada kaybolmaz." data-en="Owner, sales / patient coordinator and doctor work on the same patient, each from their own screen. Every step is recorded; no patient falls through the cracks.">Yönetici, satış / hasta koordinatörü ve doktor aynı hasta üzerinde kendi ekranıyla çalışır. Her adım kayda geçer, hiçbir hasta arada kaybolmaz.</p>
+    </div>
+    <div class="flow-track reveal">
+      <div class="step"><div class="bar"><i style="width:16%"></i></div><h4 data-tr="Lead gelir" data-en="Lead arrives">Lead gelir</h4><p data-tr="Meta reklam formu, kliniğin çok dilli hasta formu ya da WhatsApp. Kaynak ve kampanya kaydedilir." data-en="Meta lead form, the clinic's multilingual patient form or WhatsApp. Source and campaign are recorded.">Meta reklam formu, kliniğin çok dilli hasta formu ya da WhatsApp. Kaynak ve kampanya kaydedilir.</p></div>
+      <div class="step"><div class="bar"><i style="width:33%"></i></div><h4 data-tr="İlk temas" data-en="First contact">İlk temas</h4><p data-tr="Yeni lead kuyruğun başına düşer, ilk temas hedef süresi işlemeye başlar; ekibe anlık bildirim gider." data-en="The new lead jumps to the top of the queue, the first-contact timer starts and the team gets a push alert.">Yeni lead kuyruğun başına düşer, ilk temas hedef süresi işlemeye başlar; ekibe anlık bildirim gider.</p></div>
+      <div class="step"><div class="bar"><i style="width:50%"></i></div><h4 data-tr="Doktor değerlendirir" data-en="Doctor reviews">Doktor değerlendirir</h4><p data-tr="Doktor kendi kuyruğunda hastayı görür, diş şemasını işaretler ve planı onaylar." data-en="The doctor sees the patient in their own queue, marks the dental chart and approves the plan.">Doktor kendi kuyruğunda hastayı görür, diş şemasını işaretler ve planı onaylar.</p></div>
+      <div class="step"><div class="bar"><i style="width:66%"></i></div><h4 data-tr="Teklif gider" data-en="Proposal goes out">Teklif gider</h4><p data-tr="Şema, kliniğin fiyat listesinden ön teklifi hesaplar; hastaya İngilizce premium tedavi planı gönderilir." data-en="The chart calculates a draft quote from the clinic's price list; the patient receives a premium treatment plan in English.">Şema, kliniğin fiyat listesinden ön teklifi hesaplar; hastaya İngilizce premium tedavi planı gönderilir.</p></div>
+      <div class="step hot"><div class="bar"><i style="width:83%"></i></div><h4 data-tr="Pazarlık ve takip" data-en="Negotiation and follow-up">Pazarlık ve takip</h4><p data-tr="Yanıt bekleyen, pazarlık yapan ve kaporası gelmeyen hasta ayrı listelenir; takip görevi zamanında düşer." data-en="Patients awaiting a reply, negotiating or without a deposit are listed separately; follow-up tasks arrive on time.">Yanıt bekleyen, pazarlık yapan ve kaporası gelmeyen hasta ayrı listelenir; takip görevi zamanında düşer.</p></div>
+      <div class="step"><div class="bar"><i style="width:100%"></i></div><h4 data-tr="Kapora ve geliş" data-en="Deposit and arrival">Kapora ve geliş</h4><p data-tr="Kapora, kalan tahsilat, geliş tarihi, otel ve transfer tek yerde; resepsiyon günün gelişlerini görür." data-en="Deposit, balance, arrival date, hotel and transfer in one place; reception sees the day's arrivals.">Kapora, kalan tahsilat, geliş tarihi, otel ve transfer tek yerde; resepsiyon günün gelişlerini görür.</p></div>
     </div>
   </div>
 </section>
- 
+
+<!-- ÖZELLİKLER -->
+<section class="features5" id="ozellikler">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow" data-tr="Özellikler" data-en="Features">Özellikler</div>
+      <h2 class="section-h" data-tr="Sağlık turizmi için<br><em>kurulmuş, uyarlanmamış.</em>" data-en="Built for health tourism,<br><em>not adapted to it.</em>">Sağlık turizmi için<br><em>kurulmuş, uyarlanmamış.</em></h2>
+      <p class="section-p" data-tr="Genel bir CRM'e eklenti değil; yurt dışından hasta alan kliniğin günlük işine göre tasarlandı." data-en="Not a plug-in for a generic CRM — designed around the daily work of a clinic serving international patients.">Genel bir CRM'e eklenti değil; yurt dışından hasta alan kliniğin günlük işine göre tasarlandı.</p>
+    </div>
+    <div class="f-grid reveal">
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 13h4l2 3h4l2-3h4"/></svg></div><h3 data-tr="WhatsApp gelen kutusu" data-en="WhatsApp inbox">WhatsApp gelen kutusu</h3><p data-tr="Kliniğin WhatsApp Business numarasına gelen mesajlar hasta kartıyla eşleşir, uygulamadan yanıtlanır." data-en="Messages to the clinic's WhatsApp Business number are matched to the patient card and answered from the app.">Kliniğin WhatsApp Business numarasına gelen mesajlar hasta kartıyla eşleşir, uygulamadan yanıtlanır.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5"/></svg></div><h3 data-tr="Meta Lead Ads bağlantısı" data-en="Meta Lead Ads connection">Meta Lead Ads bağlantısı</h3><p data-tr="Kliniğin kendi Meta hesabı bağlanır; form lead'leri kampanya bilgisiyle düşer, reklam harcaması her gün aktarılır." data-en="The clinic's own Meta account is connected; form leads arrive with campaign data and ad spend syncs daily.">Kliniğin kendi Meta hesabı bağlanır; form lead'leri kampanya bilgisiyle düşer, reklam harcaması her gün aktarılır.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5c-2.5 0-4 2-3.5 5 .4 2.4 1.3 4 1.8 6.5.5 2.8 1 5.5 2.4 5.5 1.7 0 1.6-5 4.3-5s2.6 5 4.3 5c1.4 0 1.9-2.7 2.4-5.5.5-2.5 1.4-4.1 1.8-6.5.5-3-1-5-3.5-5-2 0-3 1.2-5 1.2S9 3.5 7 3.5z"/></svg></div><h3 data-tr="Diş şeması ve fiyat listesi" data-en="Dental chart and price list">Diş şeması ve fiyat listesi</h3><p data-tr="İmplant, kron, laminate, kanal, All-on-4/6. Ön teklif fiyat listesinden hesaplanır; açılış, hedef ve taban fiyat yalnızca ekipte görünür." data-en="Implants, crowns, veneers, root canals, All-on-4/6. Draft quotes come from your price list; opening, target and floor prices are visible to staff only.">İmplant, kron, laminate, kanal, All-on-4/6. Ön teklif fiyat listesinden hesaplanır; açılış, hedef ve taban fiyat yalnızca ekipte görünür.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3 data-tr="Premium tedavi teklifi" data-en="Premium treatment proposal">Premium tedavi teklifi</h3><p data-tr="Hastaya özel tedavi planı, diş şeması, ziyaret planı ve seyahat bilgisi tek belgede; PDF ya da bağlantı ile paylaşılır." data-en="Personal treatment plan, dental chart, visit plan and travel details in one document — shared as PDF or link.">Hastaya özel tedavi planı, diş şeması, ziyaret planı ve seyahat bilgisi tek belgede; PDF ya da bağlantı ile paylaşılır.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12l3 3 5-6"/></svg></div><h3 data-tr="Görevler ve hedef süreler" data-en="Tasks and target times">Görevler ve hedef süreler</h3><p data-tr="Satışçının bugünkü listesi kendiliğinden oluşur. Görüşme sonucu girilmeden temas kapanmaz; geciken adım turuncuya döner." data-en="Each salesperson's list for today builds itself. A contact can't close without an outcome; overdue steps turn orange.">Satışçının bugünkü listesi kendiliğinden oluşur. Görüşme sonucu girilmeden temas kapanmaz; geciken adım turuncuya döner.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5L3 11l1.5-1.5 7.5 1 4.5-4.5a2 2 0 0 1 3 3L15 13.5l1 7.5L14.5 22 12 15z"/></svg></div><h3 data-tr="Seyahat ve resepsiyon" data-en="Travel and reception">Seyahat ve resepsiyon</h3><p data-tr="Geliş-dönüş tarihi, otel ve transfer tekliften otomatik oluşur. Resepsiyon günün gelişlerini, yönetim kalan tahsilatı görür." data-en="Arrival, departure, hotel and transfer are created from the proposal. Reception sees today's arrivals; management sees the balance due.">Geliş-dönüş tarihi, otel ve transfer tekliften otomatik oluşur. Resepsiyon günün gelişlerini, yönetim kalan tahsilatı görür.</p></div>
+      <div class="f"><span class="tag-pro">PRO</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></div><h3 data-tr="Ekip yönetimi" data-en="Team management">Ekip yönetimi</h3><p data-tr="Kim ne kadar iş bekletiyor, hangi hasta gecikti; ekip hareketleri, hasta aktarma ve satışçı performansı tek ekranda." data-en="Who is holding up work and which patient is overdue; team activity, patient reassignment and sales performance on one screen.">Kim ne kadar iş bekletiyor, hangi hasta gecikti; ekip hareketleri, hasta aktarma ve satışçı performansı tek ekranda.</p></div>
+      <div class="f"><span class="tag-pro">PRO</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3 data-tr="Reklam getirisi" data-en="Return on ads">Reklam getirisi</h3><p data-tr="Lead ve kapora başına maliyet, ROAS ve kampanya sıralaması. Meta otomatik; Google Ads raporu dosyayla yüklenir." data-en="Cost per lead and per deposit, ROAS and campaign ranking. Meta is automatic; Google Ads reports are uploaded as a file.">Lead ve kapora başına maliyet, ROAS ve kampanya sıralaması. Meta otomatik; Google Ads raporu dosyayla yüklenir.</p></div>
+      <div class="f"><span class="tag-pro tag-beta" data-tr="PRO · ERKEN ERİŞİM" data-en="PRO · EARLY ACCESS">PRO · ERKEN ERİŞİM</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></div><h3 data-tr="Yapay zeka ön görüşme asistanı" data-en="AI pre-consultation assistant">Yapay zeka ön görüşme asistanı</h3><p data-tr="Hastaya anamnez, fotoğraf ve geliş zamanını sorar; fiyat vermez. Özeti, ilgi düzeyini ve ön teklifi satışçıya devreder." data-en="Asks the patient for history, photos and travel dates; never quotes prices. Hands the summary, interest level and draft quote to sales.">Hastaya anamnez, fotoğraf ve geliş zamanını sorar; fiyat vermez. Özeti, ilgi düzeyini ve ön teklifi satışçıya devreder.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VERİ GÜVENLİĞİ -->
+<section class="sec5" id="guvenlik">
+  <div class="wrap grid2">
+    <div class="reveal">
+      <div class="eyebrow" data-tr="Veri güvenliği" data-en="Data security">Veri güvenliği</div>
+      <h2 class="section-h" data-tr="Hasta verisi<br><em>kliniğin kontrolünde.</em>" data-en="Patient data stays<br><em>under the clinic's control.</em>">Hasta verisi<br><em>kliniğin kontrolünde.</em></h2>
+      <p class="section-p" data-tr="Hasta listesi bir kliniğin en değerli varlığıdır. CliniPipes, kimin neyi gördüğünü kayda alır ve toplu veri çıkışını sınırlar." data-en="A clinic's patient list is its most valuable asset. CliniPipes records who sees what and restricts bulk data export.">Hasta listesi bir kliniğin en değerli varlığıdır. CliniPipes, kimin neyi gördüğünü kayda alır ve toplu veri çıkışını sınırlar.</p>
+      <div class="role" data-tr="KVKK açısından veri sorumlusu kliniktir; CliniPipes yalnızca yazılım sağlayıcısıdır. Ayrıntı: Veri Koruma ve Rol Ayrımı." data-en="Under KVKK/GDPR the clinic is the data controller; CliniPipes is the software provider only. Details: Data Protection and Roles.">KVKK açısından veri sorumlusu kliniktir; CliniPipes yalnızca yazılım sağlayıcısıdır. Ayrıntı: Veri Koruma ve Rol Ayrımı.</div>
+      <p style="margin-top:10px"><a href="/veri-rolu.html" style="color:var(--g);font-weight:600;text-decoration:none;font-size:.9rem" data-tr="Veri Koruma ve Rol Ayrımı →" data-en="Data Protection and Roles →">Veri Koruma ve Rol Ayrımı →</a></p>
+    </div>
+    <div class="s-list reveal">
+      <div class="s-item"><h4 data-tr="Klinik başına şifreleme" data-en="Per-clinic encryption">Klinik başına şifreleme</h4><p data-tr="Hassas alanlar her kliniğin kendi anahtarıyla AES-256 ile şifrelenir; klinikler birbirinin verisini göremez." data-en="Sensitive fields are encrypted with AES-256 using each clinic's own key; clinics are fully isolated.">Hassas alanlar her kliniğin kendi anahtarıyla AES-256 ile şifrelenir; klinikler birbirinin verisini göremez.</p></div>
+      <div class="s-item"><h4 data-tr="Erişim kaydı" data-en="Access log">Erişim kaydı</h4><p data-tr="Hasta kartını kimin, hangi cihazdan, ne zaman açtığını yönetici görür." data-en="Owners see who opened a patient card, from which device and when.">Hasta kartını kimin, hangi cihazdan, ne zaman açtığını yönetici görür.</p></div>
+      <div class="s-item"><h4 data-tr="Hesap paylaşımı tespiti" data-en="Account-sharing detection">Hesap paylaşımı tespiti</h4><p data-tr="Satışçı hesabı 1 bilgisayar + 1 telefonda çalışır; ortak kullanım tespit edilip yöneticiye bildirilir." data-en="A sales account runs on 1 computer + 1 phone; shared use is detected and reported to the owner.">Satışçı hesabı 1 bilgisayar + 1 telefonda çalışır; ortak kullanım tespit edilip yöneticiye bildirilir.</p></div>
+      <div class="s-item"><h4 data-tr="Toplu dışa aktarma kısıtı" data-en="Bulk export restricted">Toplu dışa aktarma kısıtı</h4><p data-tr="Hasta listesini toplu indirme yalnızca yönetici yetkisindedir; olağandışı toplu görüntüleme alarm üretir." data-en="Bulk download of the patient list is owner-only; unusual bulk viewing triggers an alert.">Hasta listesini toplu indirme yalnızca yönetici yetkisindedir; olağandışı toplu görüntüleme alarm üretir.</p></div>
+      <div class="s-item"><h4 data-tr="Hasta onamları" data-en="Patient consents">Hasta onamları</h4><p data-tr="Hasta formunda aydınlatma metni ve ayrı açık rıza onayları alınır, kayda geçer." data-en="The patient form collects the privacy notice and separate explicit consents, and records them.">Hasta formunda aydınlatma metni ve ayrı açık rıza onayları alınır, kayda geçer.</p></div>
+      <div class="s-item"><h4 data-tr="Rol bazlı ekranlar" data-en="Role-based screens">Rol bazlı ekranlar</h4><p data-tr="Yönetici, satış / hasta koordinatörü ve doktor yalnızca kendi işi için gereken ekranı görür." data-en="Owner, sales / patient coordinator and doctor each see only the screens their work requires.">Yönetici, satış / hasta koordinatörü ve doktor yalnızca kendi işi için gereken ekranı görür.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- PRICING -->
 <section class="pricing" id="fiyat">
   <div class="wrap">
-    <div class="reveal text-center" style="text-align:center">
-      <div class="eyebrow" style="justify-content:center;display:flex" data-tr="Fiyatlandırma" data-en="Pricing">Fiyatlandırma</div>
-      <h2 class="section-h" data-tr="Planınızı seçin, hemen başlayın." data-en="Pick your plan and get started.">Planınızı seçin, hemen başlayın.</h2>
-      <div style="text-align:center;margin:2rem auto 0;"><p style="font-size:0.95rem;color:#555;margin-bottom:.75rem;" data-tr="Henüz karar veremediniz?" data-en="Not sure yet?">Henüz karar veremediniz?</p><button type="button" onclick="startTrial()" style="background:#16A34A;color:#fff;border:none;padding:14px 36px;border-radius:8px;font-size:1.05rem;cursor:pointer;font-weight:600;" data-tr="14 Gün Ücretsiz Deneyin (Pro)" data-en="Try Free for 14 Days (Pro)">14 Gün Ücretsiz Deneyin (Pro)</button><p style="font-size:0.8rem;color:#888;margin-top:.5rem;" data-tr="Kredi kartı gerekmez" data-en="No credit card required">Kredi kartı gerekmez</p></div>
-        <p class="section-p" id="pricingIntroSubtitle" style="margin:0 auto 1.75rem;text-align:center" data-tr="USD · tanıtım fiyatı · yıllık ödemede 2 ay bedava" data-en="USD · introductory pricing · save 2 months yearly">USD · tanıtım fiyatı · yıllık ödemede 2 ay bedava</p>
+    <div class="reveal center">
+      <div class="eyebrow" data-tr="Fiyatlandırma" data-en="Pricing">Fiyatlandırma</div>
+      <h2 class="section-h" data-tr="Ekibinizin büyüklüğüne<br><em>göre seçin.</em>" data-en="Choose by<br><em>the size of your team.</em>">Ekibinizin büyüklüğüne<br><em>göre seçin.</em></h2>
+      <p class="section-p" id="pricingIntroSubtitle" data-tr="USD · tanıtım fiyatı · yıllık ödemede 2 ay bedava · lead sınırı yok" data-en="USD · introductory pricing · 2 months free on yearly · no lead limit">USD · tanıtım fiyatı · yıllık ödemede 2 ay bedava · lead sınırı yok</p>
     </div>
     <div class="price-grid reveal">
       <div class="p-card p-price-compact">
         <span class="p-tag" data-tr="Starter" data-en="Starter">Starter</span>
-        <div class="p-desc" style="margin-bottom:.75rem" data-tr="Tek hekimli klinikler." data-en="Solo clinics.">Tek hekimli klinikler.</div>
+        <div class="p-desc" style="margin-bottom:.75rem" data-tr="Tek satışçıyla çalışan klinikler." data-en="Clinics with one salesperson.">Tek satışçıyla çalışan klinikler.</div>
         <div class="p-price-old">
           <div class="p-price-label" data-tr="Liste fiyatı" data-en="List price">Liste fiyatı</div>
           <div class="p-price"><s id="wasStarter">$69</s><span class="p-per" data-tr="/ ay" data-en="/ mo">/ ay</span></div>
@@ -514,15 +552,17 @@ footer p{font-size:.82rem;color:rgba(255,255,255,.35);margin:0}
         <div class="p-yr" id="yrStarter"><s>$690</s> $450/yıl</div>
         <div class="p-divider"></div>
         <ul class="p-list">
-          <li data-tr="1 kullanıcı · 50 lead" data-en="1 user · 50 leads">1 kullanıcı · 50 lead</li>
-          <li data-tr="Hasta formu & PDF teklif" data-en="Patient form & PDF quote">Hasta formu & PDF teklif</li>
-          <li data-tr="Mobil uygulama (PWA)" data-en="Mobile app (PWA)">Mobil uygulama (PWA)</li>
-          <li data-tr="Temel dashboard" data-en="Basic dashboard">Temel dashboard</li>
+          <li data-tr="1 yönetici · 1 satışçı · sınırsız doktor" data-en="1 owner · 1 salesperson · unlimited doctors">1 yönetici · 1 satışçı · sınırsız doktor</li>
+          <li data-tr="Sınırsız hasta lead'i" data-en="Unlimited patient leads">Sınırsız hasta lead'i</li>
+          <li data-tr="Meta Lead Ads ve WhatsApp gelen kutusu" data-en="Meta Lead Ads and WhatsApp inbox">Meta Lead Ads ve WhatsApp gelen kutusu</li>
+          <li data-tr="Kuyruk, pano, görevler ve para akışı" data-en="Queue, board, tasks and money flow">Kuyruk, pano, görevler ve para akışı</li>
+          <li data-tr="Diş şeması, fiyat listesi ve teklif PDF" data-en="Dental chart, price list and proposal PDF">Diş şeması, fiyat listesi ve teklif PDF</li>
+          <li data-tr="Satışçı hesabı 1 bilgisayar + 1 telefon" data-en="Sales account on 1 computer + 1 phone">Satışçı hesabı 1 bilgisayar + 1 telefon</li>
         </ul>
-        <button type="button" class="p-btn" onclick="addToCart('starter')" data-tr="Hemen Al" data-en="Buy Now">Hemen Al</button>
+        <button type="button" class="p-btn" onclick="addToCart('starter')" data-tr="Starter ile başla" data-en="Start with Starter">Starter ile başla</button>
       </div>
       <div class="p-card hot p-price-compact">
-        <div class="hot-label" data-tr="ÖNERİLEN" data-en="Recommended">ÖNERİLEN</div>
+        <div class="hot-label" data-tr="ÖNERİLEN" data-en="RECOMMENDED">ÖNERİLEN</div>
         <span class="p-tag" data-tr="Professional" data-en="Professional">Professional</span>
         <div class="p-desc" style="margin-bottom:.75rem" data-tr="Satış ekibi olan klinikler." data-en="Clinics with a sales team.">Satış ekibi olan klinikler.</div>
         <div class="p-price-old">
@@ -538,80 +578,96 @@ footer p{font-size:.82rem;color:rgba(255,255,255,.35);margin:0}
         <div class="p-yr" id="yrPro"><s>$1,190</s> $790/yıl</div>
         <div class="p-divider"></div>
         <ul class="p-list">
-          <li data-tr="5 kullanıcı · sınırsız lead" data-en="5 users · unlimited leads">5 kullanıcı · sınırsız lead</li>
-          <li data-tr="Pipeline & doktor iş akışı" data-en="Pipeline & doctor workflow">Pipeline & doktor iş akışı</li>
-          <li data-tr="Facebook/Instagram otomatik lead" data-en="Facebook/Instagram auto leads">Facebook/Instagram otomatik lead</li>
-          <li data-tr="WhatsApp yazışma & inbox" data-en="WhatsApp messaging & inbox">WhatsApp yazışma & inbox</li>
-          <li data-tr="Mobil uygulama (PWA)" data-en="Mobile app (PWA)">Mobil uygulama (PWA)</li>
-          <li data-tr="Gelişmiş raporlar & SLA" data-en="Advanced reports & SLA">Gelişmiş raporlar & SLA</li>
+          <li data-tr="Starter'daki her şey" data-en="Everything in Starter">Starter'daki her şey</li>
+          <li data-tr="Sınırsız satışçı · sınırsız doktor" data-en="Unlimited salespeople · unlimited doctors">Sınırsız satışçı · sınırsız doktor</li>
+          <li data-tr="Ekip görünümü, hasta aktarma, ekip hareketleri" data-en="Team view, patient reassignment, team activity">Ekip görünümü, hasta aktarma, ekip hareketleri</li>
+          <li data-tr="Satışçı performansı ve görüşme sonucu oranı" data-en="Sales performance and call-outcome rate">Satışçı performansı ve görüşme sonucu oranı</li>
+          <li data-tr="Reklam getirisi (ROAS, CPL) ve Google Ads" data-en="Return on ads (ROAS, CPL) and Google Ads">Reklam getirisi (ROAS, CPL) ve Google Ads</li>
+          <li data-tr="Yapay zeka asistanı (erken erişim) · öncelikli destek" data-en="AI assistant (early access) · priority support">Yapay zeka asistanı (erken erişim) · öncelikli destek</li>
         </ul>
-        <button type="button" class="p-btn" onclick="addToCart('pro')" data-tr="Hemen Al" data-en="Buy Now">Hemen Al</button>
+        <button type="button" class="p-btn" onclick="addToCart('pro')" data-tr="Professional ile başla" data-en="Start with Professional">Professional ile başla</button>
       </div>
       <div class="p-card p-price-compact">
         <span class="p-tag" data-tr="Enterprise" data-en="Enterprise">Enterprise</span>
-        <div class="p-desc" style="margin-bottom:.75rem" data-tr="Çok lokasyonlu gruplar." data-en="Multi-location groups.">Çok lokasyonlu gruplar.</div>
+        <div class="p-desc" style="margin-bottom:.75rem" data-tr="Çok lokasyonlu klinik grupları." data-en="Multi-location clinic groups.">Çok lokasyonlu klinik grupları.</div>
         <a href="mailto:info@nodustrategy.com" class="p-price-contact" data-contact-mail data-tr="Özel teklif" data-en="Custom quote" onclick="return openContactMail(event,this)">Özel teklif</a>
         <div class="p-divider"></div>
         <ul class="p-list">
-          <li data-tr="Sınırsız kullanıcı & klinik" data-en="Unlimited users & clinics">Sınırsız kullanıcı & klinik</li>
-          <li data-tr="API & özel entegrasyon" data-en="API & custom integration">API & özel entegrasyon</li>
+          <li data-tr="Professional'daki her şey" data-en="Everything in Professional">Professional'daki her şey</li>
+          <li data-tr="Birden fazla klinik ve şube" data-en="Multiple clinics and branches">Birden fazla klinik ve şube</li>
+          <li data-tr="Özel kurulum ve entegrasyon" data-en="Custom onboarding and integration">Özel kurulum ve entegrasyon</li>
         </ul>
-        <a href="mailto:info@nodustrategy.com" class="p-btn" data-contact-mail data-tr="İletişime Geç" data-en="Contact Us" onclick="return openContactMail(event,this)">İletişime Geç</a>
+        <a href="mailto:info@nodustrategy.com" class="p-btn" data-contact-mail data-tr="İletişime geçin" data-en="Contact us" onclick="return openContactMail(event,this)">İletişime geçin</a>
       </div>
     </div>
+    <div class="trial-box reveal">
+      <p><b data-tr="14 gün ücretsiz deneyin." data-en="Try free for 14 days.">14 gün ücretsiz deneyin.</b> <span data-tr="Professional planın tamamı açık, kredi kartı gerekmez." data-en="The full Professional plan, no credit card required.">Professional planın tamamı açık, kredi kartı gerekmez.</span></p>
+      <button type="button" class="btn btn-teal" onclick="startTrial()" data-tr="Denemeyi başlat" data-en="Start trial">Denemeyi başlat</button>
+    </div>
     <div class="setup-service-compact reveal" id="setupIntroLine">
-      <p data-tr="Opsiyonel kurulum — logo, form, eğitim dahil. Tanıtım fiyatı: " data-en="Optional setup — logo, forms, training. Introductory price: ">Opsiyonel kurulum — logo, form, eğitim dahil. Tanıtım fiyatı: <strong id="nowSetup">$99</strong> (<s id="wasSetup">$149</s>)</p>
-      <button type="button" class="p-btn" onclick="addToCart('setup')" data-tr="Kurulum Ekle" data-en="Add Setup">Kurulum Ekle</button>
+      <p><span data-tr="Opsiyonel kurulum hizmeti — Meta ve WhatsApp bağlantısı, hasta formu, fiyat listesi ve ekip eğitimi. Tanıtım fiyatı:" data-en="Optional setup service — Meta and WhatsApp connection, patient form, price list and team training. Introductory price:">Opsiyonel kurulum hizmeti — Meta ve WhatsApp bağlantısı, hasta formu, fiyat listesi ve ekip eğitimi. Tanıtım fiyatı:</span> <strong id="nowSetup">$99</strong> (<s id="wasSetup">$149</s>)</p>
+      <button type="button" class="p-btn" onclick="addToCart('setup')" data-tr="Kurulum ekle" data-en="Add setup">Kurulum ekle</button>
     </div>
   </div>
 </section>
- 
+
 <!-- FAQ -->
 <section class="faq" id="sss">
   <div class="wrap">
-    <div class="reveal">
+    <div class="reveal center">
       <div class="eyebrow" data-tr="SSS" data-en="FAQ">SSS</div>
       <h2 class="section-h" data-tr="Kısa cevaplar." data-en="Quick answers.">Kısa cevaplar.</h2>
     </div>
     <div class="faq-list reveal">
       <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)" data-tr="Ücretsiz deneme nasıl işliyor?" data-en="How does the free trial work?">Ücretsiz deneme nasıl işliyor?</div>
+        <div class="faq-a" data-tr="14 gün boyunca Professional planın tüm özelliklerini kredi kartı olmadan kullanırsınız. Hesabınız hemen açılır. Süre bitince Starter ya da Professional seçerek aynı hesapla devam edersiniz." data-en="For 14 days you use every Professional feature without a credit card. Your account opens immediately. When the trial ends, pick Starter or Professional and continue with the same account.">14 gün boyunca Professional planın tüm özelliklerini kredi kartı olmadan kullanırsınız. Hesabınız hemen açılır. Süre bitince Starter ya da Professional seçerek aynı hesapla devam edersiniz.</div>
+      </div>
+      <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)" data-tr="Kurulum ne kadar sürer?" data-en="How long does setup take?">Kurulum ne kadar sürer?</div>
-        <div class="faq-a" data-tr="Başvurunuzdan sonra 1 iş günü içinde hesabınız açılır. Portalda 5 adımlı kurulum sihirbazı sizi yönlendirir: klinik bilgileri ve görseller (logo, klinik/doktor/rehber fotoğrafları), çok dilli hasta formu (EN/TR/DE), ekip, bildirimler ve test. Zorunlu alanlar tamamlanmadan sonraki adıma geçilemez. Kurulum paketinde logo, rehber fotoğrafları ve ekip eğitimi dahildir." data-en="Your account opens within 1 business day. The portal guides you through a 5-step setup wizard: clinic details and photos (logo, clinic/doctor/guide images), multilingual patient form (EN/TR/DE), team, notifications, and testing. Required fields must be completed before advancing. The optional setup package includes logo, guide photos, and team training.">Başvurunuzdan sonra 1 iş günü içinde hesabınız açılır. Portalda 5 adımlı kurulum sihirbazı sizi yönlendirir: klinik bilgileri ve görseller (logo, klinik/doktor/rehber fotoğrafları), çok dilli hasta formu (EN/TR/DE), ekip, bildirimler ve test. Zorunlu alanlar tamamlanmadan sonraki adıma geçilemez. Kurulum paketinde logo, rehber fotoğrafları ve ekip eğitimi dahildir.</div>
+        <div class="faq-a" data-tr="Uygulama içindeki kurulum rehberi sizi adım adım yönlendirir: klinik bilgileri, çok dilli hasta formu, ekip, bildirimler ve test. Meta ve WhatsApp bağlantısı için ayrı rehber vardır. İsterseniz opsiyonel kurulum hizmetiyle bu adımları birlikte tamamlarız." data-en="The in-app setup guide walks you through it: clinic details, multilingual patient form, team, notifications and a test. Meta and WhatsApp have their own guide. With the optional setup service we complete these steps together.">Uygulama içindeki kurulum rehberi sizi adım adım yönlendirir: klinik bilgileri, çok dilli hasta formu, ekip, bildirimler ve test. Meta ve WhatsApp bağlantısı için ayrı rehber vardır. İsterseniz opsiyonel kurulum hizmetiyle bu adımları birlikte tamamlarız.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)" data-tr="Veriler güvende mi?" data-en="Is data secure?">Veriler güvende mi?</div>
-        <div class="faq-a" data-tr="Evet. AES-256 şifreleme, KVKK/GDPR uyumlu yapı, klinik başına izole veri. Portal V4.1.1 ile kurulum ve teklif yedekleme, günlük veritabanı yedeği ve canlı sistem izleme dahildir." data-en="Yes. AES-256 encryption, KVKK/GDPR-ready, isolated data per clinic. Portal V4.1.1 adds setup and proposal backups, daily database backups, and live health monitoring.">Evet. AES-256 şifreleme, KVKK/GDPR uyumlu yapı, klinik başına izole veri. Portal V4.1.1 ile kurulum ve teklif yedekleme, günlük veritabanı yedeği ve canlı sistem izleme dahildir.</div>
+        <div class="faq-q" onclick="toggleFaq(this)" data-tr="Meta reklamlarım ve WhatsApp hesabım nasıl bağlanır?" data-en="How do my Meta ads and WhatsApp connect?">Meta reklamlarım ve WhatsApp hesabım nasıl bağlanır?</div>
+        <div class="faq-a" data-tr="Kliniğin kendi Meta ve WhatsApp Business hesapları bağlanır; hesaplar sizde kalır. Lead formları kampanya bilgisiyle Hastalar'a düşer, reklam harcaması her gün aktarılır, WhatsApp mesajları gelen kutusunda hasta kartıyla eşleşir." data-en="Your clinic's own Meta and WhatsApp Business accounts are connected and remain yours. Lead forms arrive in Patients with campaign data, ad spend syncs daily and WhatsApp messages are matched to the patient card in the inbox.">Kliniğin kendi Meta ve WhatsApp Business hesapları bağlanır; hesaplar sizde kalır. Lead formları kampanya bilgisiyle Hastalar'a düşer, reklam harcaması her gün aktarılır, WhatsApp mesajları gelen kutusunda hasta kartıyla eşleşir.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)" data-tr="Ücretsiz deneme var mı?" data-en="Is there a free trial?">Ücretsiz deneme var mı?</div>
-        <div class="faq-a" data-tr="Evet! 14 gün boyunca Pro planın tüm özelliklerini ücretsiz deneyebilirsiniz. Kredi kartı gerekmez." data-en="Yes! Try all Pro features free for 14 days. No credit card required.">Evet! 14 gün boyunca Pro planın tüm özelliklerini ücretsiz deneyebilirsiniz. Kredi kartı gerekmez.</div>
+        <div class="faq-q" onclick="toggleFaq(this)" data-tr="Doktor ve satış ekibi aynı sistemi mi kullanıyor?" data-en="Do doctors and sales use the same system?">Doktor ve satış ekibi aynı sistemi mi kullanıyor?</div>
+        <div class="faq-a" data-tr="Evet, ama herkes kendi ekranını görür. Doktor kendi kuyruğunda değerlendirir ve diş şemasını işaretler; satış / hasta koordinatörü teklif ve takibi yürütür; yönetici süreci ve ekibi izler." data-en="Yes, but each role sees its own screen. Doctors review in their own queue and mark the dental chart; sales / patient coordinators handle proposals and follow-up; owners monitor the process and the team.">Evet, ama herkes kendi ekranını görür. Doktor kendi kuyruğunda değerlendirir ve diş şemasını işaretler; satış / hasta koordinatörü teklif ve takibi yürütür; yönetici süreci ve ekibi izler.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)" data-tr="Hangi dilleri destekliyor?" data-en="Which languages are supported?">Hangi dilleri destekliyor?</div>
+        <div class="faq-a" data-tr="Uygulama Türkçe ve İngilizce kullanılabilir. Hasta formu İngilizce, Türkçe ve Almanca; hastaya giden tedavi teklifi İngilizce hazırlanır." data-en="The app is available in Turkish and English. The patient form supports English, Turkish and German; the treatment proposal sent to patients is in English.">Uygulama Türkçe ve İngilizce kullanılabilir. Hasta formu İngilizce, Türkçe ve Almanca; hastaya giden tedavi teklifi İngilizce hazırlanır.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)" data-tr="İptal edebilir miyim?" data-en="Can I cancel?">İptal edebilir miyim?</div>
-        <div class="faq-a" data-tr="Evet. Taahhüt yok; dönem sonuna kadar kullanmaya devam edersiniz." data-en="Yes. No lock-in; use until the end of your billing period.">Evet. Taahhüt yok; dönem sonuna kadar kullanmaya devam edersiniz.</div>
+        <div class="faq-a" data-tr="Evet. Taahhüt yok; iptal ettiğinizde dönem sonuna kadar kullanmaya devam edersiniz." data-en="Yes. No lock-in; after cancelling you keep access until the end of the billing period.">Evet. Taahhüt yok; iptal ettiğinizde dönem sonuna kadar kullanmaya devam edersiniz.</div>
       </div>
     </div>
     <p class="faq-more reveal"><a href="/sss.html" data-tr="Tüm sorular →" data-en="All questions →">Tüm sorular →</a></p>
   </div>
 </section>
- 
+
 <!-- FINAL CTA -->
 <section class="cta-fin">
   <div class="wrap reveal">
-    <div class="eyebrow" id="ctaIntroEyebrow" style="color:var(--g);justify-content:center;display:flex;margin-bottom:1.25rem" data-tr="Tanıtım fiyatı" data-en="Introductory pricing">Tanıtım fiyatı</div>
-    <h2 data-tr="Bugün <em>başlayın.</em>" data-en="Get started <em>today.</em>">Bugün <em>başlayın.</em></h2>
-    <p data-tr="Planınızı seçin — hesabınız açıldıktan sonra 5 adımlı kurulum sihirbazı sizi yönlendirir." data-en="Pick your plan — after your account opens, a 5-step setup wizard guides you through onboarding.">Planınızı seçin — hesabınız açıldıktan sonra 5 adımlı kurulum sihirbazı sizi yönlendirir.</p>
-    <div class="cta-group">
-      <a href="#fiyat" class="btn-w" data-tr="Plan Seçin →" data-en="Choose Your Plan →">Plan Seçin →</a>
+    <div class="cta-box">
+      <div class="eyebrow" id="ctaIntroEyebrow" data-tr="Tanıtım fiyatı" data-en="Introductory pricing">Tanıtım fiyatı</div>
+      <h2 class="section-h" data-tr="Yarın sabah ekibiniz<br><em>kuyrukla başlasın.</em>" data-en="Tomorrow morning, your team<br><em>starts with the queue.</em>">Yarın sabah ekibiniz<br><em>kuyrukla başlasın.</em></h2>
+      <p data-tr="Hesabı bugün açın, hasta formunu bağlayın; ilk lead geldiğinde kimin, ne zaman, ne yapacağı ekranda olsun." data-en="Open your account today and connect your patient form — when the first lead arrives, who does what and when is already on screen.">Hesabı bugün açın, hasta formunu bağlayın; ilk lead geldiğinde kimin, ne zaman, ne yapacağı ekranda olsun.</p>
+      <div class="acts">
+        <button type="button" class="btn btn-teal" onclick="startTrial()" data-tr="14 gün ücretsiz deneyin →" data-en="Try free for 14 days →">14 gün ücretsiz deneyin →</button>
+        <a href="#fiyat" class="btn btn-line" data-tr="Planları görün" data-en="See plans">Planları görün</a>
+      </div>
     </div>
   </div>
 </section>
- 
+
 <!-- FOOTER -->
 <footer>
   <a href="/" class="f-logo">
-    <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="2" y="11" width="18" height="6" rx="3" fill="#1D9E75"/><rect x="8" y="4" width="6" height="8" rx="2" fill="#1D9E75"/><rect x="14" y="16" width="6" height="8" rx="2" fill="#1D9E75"/></svg>
-    clinipipes
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0D9488"/><path d="M43 19.5 A16 16 0 1 0 43 44.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><circle cx="47.5" cy="32" r="4.6" fill="#fff"/></svg>
+    CliniPipes
   </a>
   <div class="f-links">
     <a href="/hakkimizda.html" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
@@ -629,7 +685,7 @@ footer p{font-size:.82rem;color:rgba(255,255,255,.35);margin:0}
   <div class="f-pay">
     <svg viewBox="0 0 60 20" width="60" height="20" aria-label="VISA"><rect width="60" height="20" rx="3" fill="#1A1F71"/><text x="8" y="15" fill="white" font-size="12" font-family="Arial" font-weight="bold">VISA</text></svg>
     <svg viewBox="0 0 50 32" width="45" height="28" aria-label="Mastercard"><circle cx="19" cy="16" r="13" fill="#EB001B"/><circle cx="31" cy="16" r="13" fill="#F79E1B"/><path d="M25 6.8a13 13 0 0 1 0 18.4A13 13 0 0 1 25 6.8z" fill="#FF5F00"/></svg>
-    <span class="iyzico" data-tr="iyzico ile öde" data-en="Pay with iyzico">iyzico ile öde</span>
+    <span class="iyzico" data-tr="iyzico ile güvenli ödeme" data-en="Secure payment with iyzico" >iyzico ile güvenli ödeme</span>
   </div>
   <p data-tr="© 2026 CliniPipes. Tüm hakları saklıdır." data-en="© 2026 CliniPipes. All rights reserved.">© 2026 CliniPipes. Tüm hakları saklıdır.</p>
 </footer>
@@ -724,6 +780,36 @@ footer p{font-size:.82rem;color:rgba(255,255,255,.35);margin:0}
 
 <script src="/lib/pricing-config.js"></script>
 <script src="/cart.js"></script>
+<script>
+/* CliniPipes 5.0 landing: dil değişiminde ekran görüntüleri + demo açıklamaları */
+(function(){
+  var CAPS={
+    'bugun':['<b>Bugün.</b> Yöneticinin ilk ekranı: reklam harcamasından kaporaya beş adımlı özet, kapora bekleyen teklifler, ilk temas süresi ve dikkat gerektiren işler.','<b>Today.</b> The owner\'s first screen: a five-step summary from ad spend to deposit, proposals awaiting deposit, first-contact time and items that need attention.'],
+    'para-akisi':['<b>Para akışı.</b> Reklamdan kaporaya zincir; kampanyalar kapora getirisine göre sıralanır, kapora başına maliyet ve reklamın geri dönüşü hesaplanır.','<b>Money flow.</b> The chain from ad to deposit; campaigns ranked by deposits, with cost per deposit and return on ad spend.'],
+    'kuyruk':['<b>Hasta kuyruğu.</b> Sıradaki işler otomatik sıralanır. Her satırda adım çubuğu, hedef süre ve tek tuşla doğru aksiyon: ara, WhatsApp\'tan yanıtla, kapora iste.','<b>Patient queue.</b> Next tasks sort themselves. Each row shows the step bar, target time and the right one-tap action: call, reply on WhatsApp, request deposit.'],
+    'pano':['<b>Pano.</b> Değerlendirme, plan, teklif, pazarlık ve takip sütunları; her kartta sıcaklık, ilgi yüzdesi ve aşamada geçen süre.','<b>Board.</b> Columns for review, plan, proposal, negotiation and follow-up; every card shows temperature, interest score and time in stage.'],
+    'sema':['<b>Diş şeması.</b> Doktor tedaviyi dişlere işler; ön teklif kliniğin fiyat listesinden hesaplanır. Açılış, hedef ve taban fiyat yalnızca ekipte görünür.','<b>Dental chart.</b> The doctor marks treatment on the teeth; the draft quote is calculated from the clinic\'s price list. Opening, target and floor prices are staff-only.'],
+    'teklif':['<b>Teklif PDF.</b> Hastaya özel, İngilizce premium tedavi planı: işlem kapsamı, doktor değerlendirmesi, ziyaret ve seyahat planı.','<b>Proposal PDF.</b> A personal, premium treatment plan in English: procedure scope, doctor\'s assessment, visit and travel plan.'],
+    'satislar':['<b>Satışlar.</b> Teklif gönderildiği andan hastanın gelişine kadar her satış tek listede: açık teklif, kaporalı paket, tahsil edilen ve kalan.','<b>Sales.</b> Every sale in one list from proposal to arrival: open proposals, packages with deposit, collected and outstanding.'],
+    'gorevler':['<b>Ekip görevleri.</b> Kim ne kadar iş bekletiyor, hangi hasta gecikti; geciken hasta tek dokunuşla başka satışçıya aktarılır.','<b>Team tasks.</b> Who is holding up work and which patient is overdue; an overdue patient is reassigned with one tap.'],
+    'mobil':['<b>Telefon.</b> Satışçının günü telefondan yürür: alt menü, tek dokunuşla arama ve WhatsApp, uygulama kapalıyken de yeni lead bildirimi.','<b>Phone.</b> A salesperson\'s day runs from the phone: bottom tab bar, one-tap call and WhatsApp, and new-lead alerts even when the app is closed.']
+  };
+  function cur(){return (typeof lang!=='undefined'&&lang==='en')?1:0;}
+  function paintCap(){
+    var on=document.querySelector('.demo-tab.on'), el=document.getElementById('demoCap');
+    if(!on||!el) return; var c=CAPS[on.getAttribute('data-demo')]; el.innerHTML=c?c[cur()]:'';
+  }
+  function paintImgs(){
+    var k=cur()?'data-img-en':'data-img-tr';
+    document.querySelectorAll('img['+k+']').forEach(function(im){var s=im.getAttribute(k); if(s&&im.getAttribute('src')!==s) im.setAttribute('src',s);});
+  }
+  var _toggle=window.toggleLang, _tab=window.setTab;
+  window.toggleLang=function(){_toggle.apply(this,arguments); paintImgs(); paintCap();};
+  window.setTab=function(t){_tab.apply(this,arguments); paintCap();};
+  paintCap();
+})();
+</script>
+
 <script>
 (function(){
   var p=new URLSearchParams(window.location.search);
