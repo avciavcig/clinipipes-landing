@@ -2,11 +2,19 @@
 
 | Sürüm | Portal eşlemesi | Özet |
 |-------|-----------------|------|
+| **v3.3** | Clinic-Portal V5.0 | Tüm metinler kurumsal B2B diliyle yeniden yazıldı; slogan ve gündelik ifadeler kaldırıldı |
 | **v3.2** | Clinic-Portal V5.0 | Tutarsız kurgu: kapora/ciro/ROAS ifadeleri ve tutar gösteren ekranlar kaldırıldı |
 | **v3.1** | Clinic-Portal V5.0 | Paketler Flow / Stream / River; sayfada fiyat yok (aylık $69'dan başlayan), sepet kaldırıldı |
 | **v3.0** | Clinic-Portal V5.0 | Yeni arayüz tanıtımı, içerik baştan yazıldı, portal görsel diliyle hizalı tasarım |
 | **v2.3** | Clinic-Portal V4.1.1 | V4.1.1 senkron: dayanıklılık pazarlama, admin portal sürüm probe |
 | **v2.2** | V4.1.0 | Fiyat/kurulum platform-sync, demo capture |
+
+## v3.3 — Kurumsal dil (Aralık 2026)
+
+- Hero: "Uluslararası hasta sürecinizi uçtan uca yönetin."
+- Bölümler: Klinik yönetimi (süreç görünürlüğü, sorumluluk, pazarlama kanalı verimliliği), Ürün (rol bazlı çalışma alanları), Süreç, Özellikler, Veri güvenliği ve KVKK, Paketler, SSS, Ücretsiz deneme
+- Kaldırılanlar: "boru", "kuyruk", "üç soru üç ekran", "daha az menü", "yarın sabah", "en çok tercih edilen"; "satışçı" → "koordinatör", "lead" → "talep"
+- Bölüm bağlantısı #yeni-arayuz → #urun
 
 ## v3.2 — Tutarsız kurgu (Aralık 2026)
 
