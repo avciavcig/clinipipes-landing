@@ -218,6 +218,12 @@ nav.cp-nav{position:sticky;top:0;z-index:50;background:rgba(245,247,250,.86);bac
 .demo-panel.on{display:block;animation:fadeIn .35s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .demo-panel img{display:block;width:100%;height:auto}
+.shot{margin:48px auto 0;max-width:1120px}
+.shot.wide{max-width:1120px}
+.shot.narrow{max-width:900px}
+.shot figcaption{margin-top:14px;font-size:.9rem;line-height:1.6;color:var(--muted);text-align:center;max-width:760px;margin-left:auto;margin-right:auto}
+.ui5 .shot figcaption{color:#94A3B8}
+.ui5 .frame{border-color:rgba(255,255,255,.08)}
 .demo-panel.crop-panel{background:#F8FAFC}
 .demo-panel.crop-panel img{max-width:1005px;margin:0 auto}
 .demo-panel.phone-panel{background:linear-gradient(135deg,#E6FFFA,#F1F5F9);padding:36px 0}
@@ -397,8 +403,8 @@ footer>p{font-size:.75rem;color:#94A3B8}
     </div>
     <div class="stage reveal" style="transition-delay:.15s">
       <div class="frame">
-        <div class="frame-bar"><i></i><i></i><i></i><span data-tr="CliniPipes — Süreç panosu" data-en="CliniPipes — Process board">CliniPipes — Süreç panosu</span></div>
-        <img src="/demo/v6/pano-tr.webp" data-img-tr="/demo/v6/pano-tr.webp" data-img-en="/demo/v6/pano-en.webp" width="1440" height="900" alt="CliniPipes süreç panosu">
+        <div class="frame-bar"><i></i><i></i><i></i><span data-tr="CliniPipes — Doktor ekranı" data-en="CliniPipes — Doctor screen">CliniPipes — Doktor ekranı</span></div>
+        <img src="/demo/v7/doktor-tr.webp" data-img-tr="/demo/v7/doktor-tr.webp" data-img-en="/demo/v7/doktor-en.webp" width="1440" height="900" alt="CliniPipes doktor ekranı">
       </div>
     </div>
   </div>
@@ -426,6 +432,13 @@ footer>p{font-size:.75rem;color:#94A3B8}
         <p data-tr="Talepler kaynak ve kampanya bazında izlenir. Hangi kanalın tedaviye dönüşen hasta getirdiği ve hasta başına edinme maliyeti raporlanır." data-en="Enquiries are tracked by source and campaign. Reports show which channels bring patients who proceed to treatment and the acquisition cost per patient.">Talepler kaynak ve kampanya bazında izlenir. Hangi kanalın tedaviye dönüşen hasta getirdiği ve hasta başına edinme maliyeti raporlanır.</p>
       </div>
     </div>
+    <figure class="shot reveal wide">
+      <div class="frame">
+        <div class="frame-bar"><i></i><i></i><i></i><span data-tr="CliniPipes — Ekip görevleri" data-en="CliniPipes — Team tasks">CliniPipes — Ekip görevleri</span></div>
+        <img src="/demo/v7/gorevler-tr.webp" data-img-tr="/demo/v7/gorevler-tr.webp" data-img-en="/demo/v7/gorevler-en.webp" alt="CliniPipes — Ekip görevleri" loading="lazy">
+      </div>
+      <figcaption data-tr="Ekip görevleri: açık, geciken ve atanmamış işler ile ekip üyesi bazında ilk iletişim performansı tek ekranda izlenir." data-en="Team tasks: open, overdue and unassigned work and first-contact performance per team member, on one screen.">Ekip görevleri: açık, geciken ve atanmamış işler ile ekip üyesi bazında ilk iletişim performansı tek ekranda izlenir.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -444,23 +457,13 @@ footer>p{font-size:.75rem;color:#94A3B8}
       <div class="chg"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><h4 data-tr="Mobil erişim ve bildirim" data-en="Mobile access and alerts">Mobil erişim ve bildirim</h4><p data-tr="Uygulama mobil cihazlarda tam işlevlidir; yeni talepler için anlık bildirim gönderilir." data-en="The app is fully functional on mobile; new enquiries trigger instant notifications.">Uygulama mobil cihazlarda tam işlevlidir; yeni talepler için anlık bildirim gönderilir.</p></div>
     </div>
 
-    <div class="demo-tabs reveal" role="tablist">
-      <div class="demo-tab on" data-demo="pano" onclick="setTab(this)" data-tr="Süreç panosu" data-en="Process board">Süreç panosu</div>
-      <div class="demo-tab" data-demo="doktor" onclick="setTab(this)" data-tr="Doktor ekranı" data-en="Doctor screen">Doktor ekranı</div>
-      <div class="demo-tab" data-demo="sema" onclick="setTab(this)" data-tr="Diş şeması" data-en="Dental chart">Diş şeması</div>
-      <div class="demo-tab" data-demo="inbox" onclick="setTab(this)" data-tr="WhatsApp" data-en="WhatsApp">WhatsApp</div>
-      <div class="demo-tab" data-demo="gorevler" onclick="setTab(this)" data-tr="Ekip görevleri" data-en="Team tasks">Ekip görevleri</div>
-    </div>
-    <div class="demo-frame reveal">
-      <div class="demo-scroll">
-        <div class="demo-panel on" data-demo="pano"><img src="/demo/v6/pano-tr.webp" data-img-tr="/demo/v6/pano-tr.webp" data-img-en="/demo/v6/pano-en.webp" alt="Pano" loading="lazy"></div>
-        <div class="demo-panel" data-demo="doktor"><img src="/demo/v6/doktor-tr.webp" data-img-tr="/demo/v6/doktor-tr.webp" data-img-en="/demo/v6/doktor-en.webp" alt="Doktor kuyruğu" loading="lazy"></div>
-        <div class="demo-panel crop-panel" data-demo="sema"><img src="/demo/v6/sema-tr.webp" data-img-tr="/demo/v6/sema-tr.webp" data-img-en="/demo/v6/sema-en.webp" alt="Diş şeması" loading="lazy"></div>
-        <div class="demo-panel" data-demo="inbox"><img src="/demo/v6/inbox-tr.webp" data-img-tr="/demo/v6/inbox-tr.webp" data-img-en="/demo/v6/inbox-en.webp" alt="Gelen kutusu" loading="lazy"></div>
-        <div class="demo-panel" data-demo="gorevler"><img src="/demo/v6/gorevler-tr.webp" data-img-tr="/demo/v6/gorevler-tr.webp" data-img-en="/demo/v6/gorevler-en.webp" alt="Ekip görevleri" loading="lazy"></div>
+    <figure class="shot reveal narrow">
+      <div class="frame">
+        <div class="frame-bar"><i></i><i></i><i></i><span data-tr="CliniPipes — Diş şeması" data-en="CliniPipes — Dental chart">CliniPipes — Diş şeması</span></div>
+        <img src="/demo/v7/sema-tr.webp" data-img-tr="/demo/v7/sema-tr.webp" data-img-en="/demo/v7/sema-en.webp" alt="CliniPipes — Diş şeması" loading="lazy">
       </div>
-    </div>
-    <div class="demo-cap" id="demoCap"></div>
+      <figcaption data-tr="Diş şeması: doktor tedaviyi FDI numaralandırmasıyla işaretler; implant, kron, laminate, kanal tedavisi ve All-on-4/6 desteklenir." data-en="Dental chart: the doctor marks treatment using FDI numbering; implants, crowns, veneers, root canal treatment and All-on-4/6 are supported.">Diş şeması: doktor tedaviyi FDI numaralandırmasıyla işaretler; implant, kron, laminate, kanal tedavisi ve All-on-4/6 desteklenir.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -480,6 +483,13 @@ footer>p{font-size:.75rem;color:#94A3B8}
       <div class="step hot"><div class="bar"><i style="width:83%"></i></div><h4 data-tr="Takip" data-en="Follow-up">Takip</h4><p data-tr="Yanıt bekleyen ve karar aşamasındaki hastalar ayrı izlenir; takip görevleri tanımlı aralıklarla oluşturulur." data-en="Patients awaiting a reply or still deciding are tracked separately; follow-up tasks are created at defined intervals.">Yanıt bekleyen ve karar aşamasındaki hastalar ayrı izlenir; takip görevleri tanımlı aralıklarla oluşturulur.</p></div>
       <div class="step"><div class="bar"><i style="width:100%"></i></div><h4 data-tr="Onay ve planlama" data-en="Confirmation and planning">Onay ve planlama</h4><p data-tr="Hasta tedaviyi onayladığında geliş tarihi, konaklama ve transfer planlanır; resepsiyon günlük gelişleri görür." data-en="Once the patient confirms, arrival date, accommodation and transfer are planned; reception sees daily arrivals.">Hasta tedaviyi onayladığında geliş tarihi, konaklama ve transfer planlanır; resepsiyon günlük gelişleri görür.</p></div>
     </div>
+    <figure class="shot reveal">
+      <div class="frame">
+        <div class="frame-bar"><i></i><i></i><i></i><span data-tr="CliniPipes — Takip planları" data-en="CliniPipes — Follow-up plans">CliniPipes — Takip planları</span></div>
+        <img src="/demo/v7/takip-tr.webp" data-img-tr="/demo/v7/takip-tr.webp" data-img-en="/demo/v7/takip-en.webp" alt="CliniPipes — Takip planları" loading="lazy">
+      </div>
+      <figcaption data-tr="Takip planları: ilk iletişim hedef süresi, mesai saatleri ve gün bazlı takip adımları tanımlanır; hedefe uyum oranı ölçülür." data-en="Follow-up plans: first-contact target time, working hours and day-by-day follow-up steps are defined, and compliance with the target is measured.">Takip planları: ilk iletişim hedef süresi, mesai saatleri ve gün bazlı takip adımları tanımlanır; hedefe uyum oranı ölçülür.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -770,12 +780,15 @@ footer>p{font-size:.75rem;color:#94A3B8}
 /* CliniPipes 5.0 landing: dil değişiminde ekran görüntüleri + demo açıklamaları */
 (function(){
   var CAPS={
-    'pano':['<b>Süreç panosu.</b> Hastalar değerlendirme, plan, tedavi planı, karar ve takip aşamalarına göre listelenir; her kayıtta aşamada geçen süre ve gecikme durumu görünür.','<b>Process board.</b> Patients are grouped by review, plan, treatment plan, decision and follow-up; each record shows time in stage and delay status.'],
     'doktor':['<b>Doktor ekranı.</b> Değerlendirme bekleyen hastalar öncelik sırasıyla listelenir; şikâyet, anamnez, fotoğraf ve röntgenler tek ekranda incelenir.','<b>Doctor screen.</b> Patients awaiting review are listed by priority; complaint, history, photos and X-rays are reviewed on one screen.'],
     'sema':['<b>Diş şeması.</b> Tedavi FDI numaralandırmasıyla işaretlenir; implant, kron, laminate, kanal tedavisi ve All-on-4/6 desteklenir.','<b>Dental chart.</b> Treatment is marked using FDI numbering; implants, crowns, veneers, root canal treatment and All-on-4/6 are supported.'],
-    'inbox':['<b>WhatsApp entegrasyonu.</b> Kliniğin WhatsApp Business mesajları hasta kaydıyla eşleştirilir ve uygulama üzerinden yanıtlanır.','<b>WhatsApp integration.</b> The clinic\'s WhatsApp Business messages are matched to the patient record and answered within the app.'],
-    'gorevler':['<b>Ekip görevleri.</b> Açık, geciken ve atanmamış görevler ile ekip üyesi bazında ilk iletişim performansı; geciken kayıtlar yeniden atanabilir.','<b>Team tasks.</b> Open, overdue and unassigned tasks with first-contact performance per team member; overdue records can be reassigned.']
+    'form':['<b>Hasta formu.</b> Hastanın doldurduğu çok dilli (İngilizce, Türkçe, Almanca) ön değerlendirme formu; yanıtlar ve görseller doğrudan hasta kaydına aktarılır.','<b>Patient form.</b> The multilingual (English, Turkish, German) pre-assessment form completed by the patient; answers and images go straight into the patient record.'],
+    'formbuilder':['<b>Form yapılandırma.</b> Form bölümleri ve alanları klinik tarafından düzenlenir; zorunlu alanlar, görünürlük ve sıralama belirlenir.','<b>Form setup.</b> The clinic configures form sections and fields, including required fields, visibility and order.'],
+    'takip':['<b>Takip planları.</b> İlk iletişim hedef süresi, mesai saatleri ve gün bazlı takip adımları tanımlanır; hedefe uyum oranı ölçülür.','<b>Follow-up plans.</b> First-contact target time, working hours and day-by-day follow-up steps are defined; compliance with the target is measured.'],
+    'gorevler':['<b>Ekip görevleri.</b> Açık, geciken ve atanmamış görevler ile ekip üyesi bazında ilk iletişim performansı izlenir; geciken kayıtlar yeniden atanabilir.','<b>Team tasks.</b> Open, overdue and unassigned tasks and first-contact performance per team member; overdue records can be reassigned.'],
+    'telefon':['<b>Mobil.</b> Koordinatörler WhatsApp mesajlarını mobil cihazdan yanıtlar; hasta formu telefonda eksiksiz doldurulabilir.','<b>Mobile.</b> Coordinators answer WhatsApp messages from their phone; the patient form can be completed fully on mobile.']
   };
+
 
 
   function cur(){return (typeof lang!=='undefined'&&lang==='en')?1:0;}
