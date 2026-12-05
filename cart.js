@@ -233,11 +233,19 @@ function confirmPurchase() {
   };
   // buyNowMode: iyzico ödeme akışı. false: trial hesap aç akışı.
   var endpoint = buyNowMode ? '/api/iyzico-start' : '/api/checkout';
-  fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(orderPayload)
-  }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+  // Güvenlik anahtarı 30 dakikada ve sunucu her yeniden başladığında geçersiz olur; göndermeden hemen önce taze anahtar alınır.
+  fetch('/api/checkout-token', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.token) { checkoutToken = d.token; orderPayload.checkoutToken = d.token; } })
+    .catch(function () {})
+    .then(function () {
+      return fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderPayload)
+      });
+    })
+    .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
     .then(function (res) {
       if (btn) { btn.disabled = false; btn.textContent = lang === 'en' ? 'Submit' : 'Gönder'; }
       if (!res.data.ok) {
@@ -245,6 +253,7 @@ function confirmPurchase() {
           email_exists: lang === 'en'
             ? 'An account already exists for this email address. Sign in at app.clinipipes.com, or use “Forgot password” there.'
             : 'Bu e-posta adresiyle zaten bir hesap var. app.clinipipes.com adresinden giriş yapın ya da oradaki “Şifremi unuttum” bağlantısını kullanın.',
+          invalid_checkout_token: lang === 'en' ? 'Your session has expired. Please refresh the page and try again.' : 'Oturum süresi doldu. Lütfen sayfayı yenileyip tekrar deneyin.',
           rate_limited: lang === 'en' ? 'Too many attempts. Please try again in a few minutes.' : 'Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.'
         }[res.data.error];
         alert(errMsg || ((lang === 'en' ? 'Application failed: ' : 'Başvuru gönderilemedi: ') + (res.data.error || '?')));
