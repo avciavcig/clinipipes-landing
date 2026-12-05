@@ -160,6 +160,19 @@ function rebuildLegalPages(cb){
   });
 }
 
+/* Müşteri yorumları: yalnızca admin panelinden yönetilir (herkese açık form yok).
+   Yayın için 'consent' (gerçek müşteri + yayın izni) zorunludur; metinler düz metin olarak saklanır. */
+function sanitizeTestimonials(list){
+  function t(v,max){return String(v==null?'':v).replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,max);}
+  return list.slice(0,20).map(function(x,i){
+    x=x||{};
+    var item={id:t(x.id,40)||('t'+Date.now().toString(36)+i),name:t(x.name,80),role:t(x.role,80),clinic:t(x.clinic,120),city:t(x.city,60),
+      quote_tr:t(x.quote_tr,600),quote_en:t(x.quote_en,600),consent:x.consent===true,updatedAt:t(x.updatedAt,40)||new Date().toISOString()};
+    item.visible=x.visible===true&&item.consent&&!!item.name&&!!(item.quote_tr||item.quote_en);
+    return item;
+  });
+}
+
 function mergeContent(inc){
   var ex={};
   try{ex=JSON.parse(fs.readFileSync(path.join(__dirname,'content.json'),'utf-8'));}catch(e){}
@@ -177,6 +190,7 @@ function mergeContent(inc){
     ex.promo=Object.assign(ex.promo||{},{active:inc.founding.program_active!==false,strip_tr:inc.founding.strip_sub_tr||inc.founding.strip_tr,strip_en:inc.founding.strip_sub_en||inc.founding.strip_en});
   }
   if(inc.demo)ex.demo=Object.assign(ex.demo||{},inc.demo);
+  if(Array.isArray(inc.testimonials))ex.testimonials=sanitizeTestimonials(inc.testimonials);
   if(inc.landing){
     ex.landing=ex.landing||{};
     if(inc.landing.hero)ex.landing.hero=Object.assign(ex.landing.hero||{},inc.landing.hero);

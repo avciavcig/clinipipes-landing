@@ -67,7 +67,7 @@ textarea{width:100%;padding:.6rem .8rem;border:1px solid #ddd;border-radius:6px;
 </head>
 <body>
 <header>
-  <span class="logo">&#9881; CliniPipes Admin <span style="font-weight:400;color:#888;font-size:.78rem">· clinipipes.v2.3</span></span>
+  <span class="logo">&#9881; CliniPipes Admin <span style="font-weight:400;color:#888;font-size:.78rem">· clinipipes.v3.4</span></span>
   <span class="hint" id="hint">Kaydet &rarr; GitHub commit &rarr; Railway ~2 dk</span>
   <a href="javascript:void(0)" onclick="logout()" style="margin-left:1.5rem;color:#888;font-size:.82rem;text-decoration:none;border:1px solid #333;padding:.28rem .75rem;border-radius:5px" onmouseover="this.style.color='#fff';this.style.borderColor='#888'" onmouseout="this.style.color='#888';this.style.borderColor='#333'">&#10005; &#199;&#305;k&#305;&#351;</a>
 </header>
@@ -85,6 +85,7 @@ textarea{width:100%;padding:.6rem .8rem;border:1px solid #ddd;border-radius:6px;
   <div class="tab" onclick="sw(4)">&#9998; Edit&#246;r</div>
   <div class="tab" onclick="sw(5)">&#127970; Sat&#305;c&#305;</div>
   <div class="tab" onclick="sw(6)">&#128100; Profil</div>
+  <div class="tab" onclick="sw(7)">&#128172; Yorumlar</div>
 </div>
 
 <!-- PANE 0: DASHBOARD -->
@@ -388,6 +389,20 @@ textarea{width:100%;padding:.6rem .8rem;border:1px solid #ddd;border-radius:6px;
   </div>
 </div>
 
+<div class="pane" id="pane7">
+  <div class="card">
+    <h2>&#128172; M&#252;&#351;teri yorumlar&#305;</h2>
+    <p style="font-size:.82rem;color:#666;line-height:1.6;margin-bottom:1rem">Sitede herkese a&#231;&#305;k yorum formu yoktur; yorumlar yaln&#305;zca buradan eklenir. Yay&#305;nda yorum yoksa b&#246;l&#252;m sitede g&#246;r&#252;nmez. Bir yorumun yay&#305;nlanmas&#305; i&#231;in <b>ger&#231;ek m&#252;&#351;teri + yay&#305;n izni</b> kutusu i&#351;aretlenmelidir (Ticari Reklam ve Haks&#305;z Ticari Uygulamalar Y&#246;netmeli&#287;i).</p>
+    <div id="tm-list"></div>
+    <div class="bar" style="margin-top:1rem">
+      <button class="btn2" onclick="addTestimonial()">+ Yorum ekle</button>
+      <button class="btn" onclick="saveTestimonials()">Kaydet</button>
+    </div>
+    <div class="st" id="st-tm"></div>
+  </div>
+</div>
+
+
 <script>
 var CSRF='',TOTP_ENABLED=false,TWO_FACTOR_METHOD='email',EMAIL_MASK='';
 var origHead='',isCode=false,codeMode=false,dirty=false;
@@ -560,7 +575,7 @@ function savePrices(){
 }
 
 function sw(i){
-  if(!TOTP_ENABLED&&i<6){open2faSetup();return;}
+  if(!TOTP_ENABLED&&(i<6||i===7)){open2faSetup();return;}
   document.querySelectorAll('.tab').forEach(function(t,j){t.classList.toggle('on',j===i);});
   document.querySelectorAll('.pane').forEach(function(p,j){p.classList.toggle('on',j===i);});
   if(i===0)loadDashboard();
@@ -847,9 +862,44 @@ function loadPricingAdmin(c){
   document.getElementById('intro-strip-en').value=camp.strip_en||'';
   syncYearly();
 }
+
+/* ── Müşteri yorumları ── */
+var tmList=[];
+function tmEsc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderTestimonials(){
+  var box=document.getElementById('tm-list'); if(!box)return;
+  if(!tmList.length){box.innerHTML='<p style="font-size:.85rem;color:#999;padding:1rem;background:#fafaf8;border-radius:8px">Henüz yorum yok. Bölüm sitede gizli.</p>';return;}
+  box.innerHTML=tmList.map(function(t,i){
+    var live=t.visible&&t.consent;
+    return '<div style="border:1px solid #e8e8e8;border-radius:10px;padding:1rem;margin-bottom:1rem;background:'+(live?'#fff':'#fafaf8')+'">'
+      +'<div class="bar" style="margin-bottom:.5rem"><b style="font-size:.85rem">#'+(i+1)+'</b>'
+      +'<span style="font-size:.75rem;padding:.15rem .5rem;border-radius:20px;background:'+(live?'#e0fce8;color:#166534':'#f1f1ef;color:#666')+'">'+(live?'Yayında':'Gizli')+'</span>'
+      +'<span style="margin-left:auto"></span>'
+      +'<button class="btn2" onclick="tmMove('+i+',-1)">&#8593;</button><button class="btn2" onclick="tmMove('+i+',1)">&#8595;</button>'
+      +'<button class="btn2" onclick="tmDel('+i+')" style="color:#b91c1c">Sil</button></div>'
+      +'<div class="g2"><div><label>Ad Soyad</label><input type="text" value="'+tmEsc(t.name)+'" oninput="tmSet('+i+',\'name\',this.value)"></div>'
+      +'<div><label>Unvan (ör. Klinik Sahibi)</label><input type="text" value="'+tmEsc(t.role)+'" oninput="tmSet('+i+',\'role\',this.value)"></div>'
+      +'<div><label>Klinik</label><input type="text" value="'+tmEsc(t.clinic)+'" oninput="tmSet('+i+',\'clinic\',this.value)"></div>'
+      +'<div><label>Şehir</label><input type="text" value="'+tmEsc(t.city)+'" oninput="tmSet('+i+',\'city\',this.value)"></div></div>'
+      +'<label>Yorum (TR)</label><textarea rows="3" maxlength="600" oninput="tmSet('+i+',\'quote_tr\',this.value)" style="font-family:inherit">'+tmEsc(t.quote_tr)+'</textarea>'
+      +'<label>Yorum (EN)</label><textarea rows="3" maxlength="600" oninput="tmSet('+i+',\'quote_en\',this.value)" style="font-family:inherit">'+tmEsc(t.quote_en)+'</textarea>'
+      +'<label style="display:flex;gap:.5rem;align-items:center;margin-top:.75rem;color:#333"><input type="checkbox" '+(t.consent?'checked':'')+' onchange="tmSet('+i+',\'consent\',this.checked);if(!this.checked)tmSet('+i+',\'visible\',false);renderTestimonials()"> Bu yorum gerçek bir müşteriye aittir ve yayın izni alınmıştır</label>'
+      +'<label style="display:flex;gap:.5rem;align-items:center;color:#333"><input type="checkbox" '+(t.visible?'checked':'')+' '+(t.consent?'':'disabled')+' onchange="tmSet('+i+',\'visible\',this.checked);renderTestimonials()"> Sitede yayınla</label>'
+      +'</div>';
+  }).join('');
+}
+function tmSet(i,k,v){tmList[i][k]=v;tmList[i].updatedAt=new Date().toISOString();}
+function tmMove(i,d){var j=i+d;if(j<0||j>=tmList.length)return;var x=tmList[i];tmList[i]=tmList[j];tmList[j]=x;renderTestimonials();}
+function tmDel(i){if(!confirm('Bu yorum silinsin mi?'))return;tmList.splice(i,1);renderTestimonials();}
+function addTestimonial(){tmList.push({id:'t'+Date.now().toString(36),name:'',role:'',clinic:'',city:'',quote_tr:'',quote_en:'',consent:false,visible:false});renderTestimonials();}
+function saveTestimonials(){
+  var el=document.getElementById('st-tm');el.style.display='block';el.style.background='#fffbe0';el.textContent='Kaydediliyor...';
+  api('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({testimonials:tmList})}).then(function(r){return r.json();}).then(function(r){el.style.background=r.ok?'#e0fce8':'#fee';el.textContent=r.ok?(r.github?'Kaydedildi + GitHub (~2dk)':'Yerel kaydedildi'):'Hata: '+(r.error||'kaydedilemedi');}).catch(function(e){el.style.background='#fee';el.textContent='Hata: '+e.message;});
+}
 function bootAdmin(){
 fetch('/content.json?t='+Date.now()).then(function(r){return r.json();}).then(function(c){
   loadPricingAdmin(c);
+  tmList=Array.isArray(c.testimonials)?c.testimonials:[];renderTestimonials();
   if(c.demo){
     demoData=c.demo;
     document.getElementById('d-ey-tr').value=c.demo.eyebrow_tr||'';document.getElementById('d-ey-en').value=c.demo.eyebrow_en||'';
