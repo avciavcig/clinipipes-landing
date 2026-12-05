@@ -241,7 +241,13 @@ function confirmPurchase() {
     .then(function (res) {
       if (btn) { btn.disabled = false; btn.textContent = lang === 'en' ? 'Submit' : 'Gönder'; }
       if (!res.data.ok) {
-        alert((lang === 'en' ? 'Application failed: ' : 'Başvuru gönderilemedi: ') + (res.data.error || '?'));
+        var errMsg = {
+          email_exists: lang === 'en'
+            ? 'An account already exists for this email address. Sign in at app.clinipipes.com, or use “Forgot password” there.'
+            : 'Bu e-posta adresiyle zaten bir hesap var. app.clinipipes.com adresinden giriş yapın ya da oradaki “Şifremi unuttum” bağlantısını kullanın.',
+          rate_limited: lang === 'en' ? 'Too many attempts. Please try again in a few minutes.' : 'Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.'
+        }[res.data.error];
+        alert(errMsg || ((lang === 'en' ? 'Application failed: ' : 'Başvuru gönderilemedi: ') + (res.data.error || '?')));
         buyNowMode = false, trialMode = false;
         return;
       }
