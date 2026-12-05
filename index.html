@@ -555,7 +555,7 @@ footer>p{font-size:.75rem;color:#94A3B8}
     <div class="reveal center">
       <div class="eyebrow" data-tr="Paketler" data-en="Plans">Paketler</div>
       <h2 class="section-h" data-tr="Klinik yapınıza uygun&lt;br&gt;&lt;em&gt;paketi seçin.&lt;/em&gt;" data-en="Choose the plan that fits&lt;br&gt;&lt;em&gt;your clinic.&lt;/em&gt;">Klinik yapınıza uygun<br><em>paketi seçin.</em></h2>
-      <div class="from-price"><span data-tr="Aylık" data-en="From">Aylık</span> <b>₺2.990</b><span data-tr="'dan başlayan fiyatlar · + KDV" data-en=" / month · + VAT">'dan başlayan fiyatlar · + KDV</span></div>
+      <div class="from-price"><span data-tr="Aylık" data-en="From">Aylık</span> <b>$69</b><span data-tr="'dan başlayan fiyatlar" data-en=" per month">'dan başlayan fiyatlar</span></div>
       <p class="section-p" data-tr="Tüm paketlerde doktor ve hasta talebi sayısı sınırsızdır. Yıllık ödemede iki ay ücretsizdir." data-en="All plans include unlimited doctors and patient enquiries. Annual billing includes two months free.">Tüm paketlerde doktor ve hasta talebi sayısı sınırsızdır. Yıllık ödemede iki ay ücretsizdir.</p>
     </div>
     <div class="price-grid reveal">
@@ -789,36 +789,6 @@ footer>p{font-size:.75rem;color:#94A3B8}
 
 <script src="/lib/pricing-config.js"></script>
 <script src="/cart.js"></script>
-<script>
-/* Paketler ve fiyatlar CliniPipes uygulamasından gelir (Süper Admin → Plan Yönetimi). Erişilemezse sayfadaki hazır kartlar kalır. */
-(function(){
-  var PORTAL='https://app.clinipipes.com';
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function isEn(){return (typeof lang!=='undefined'&&lang==='en');}
-  function money(n,sym){return sym+Number(n).toLocaleString('tr-TR',{maximumFractionDigits:2});}
-  function card(p,sym){
-    var tr=(p.bullets&&p.bullets.tr)||[],en=(p.bullets&&p.bullets.en)||[],e=isEn();
-    var li=tr.map(function(t,i){var x=en[i]||t;return '<li data-tr="'+esc(t)+'" data-en="'+esc(x)+'">'+esc(e?x:t)+'</li>';}).join('');
-    var tg=p.tag||{};
-    return '<div class="p-card plan5'+(p.highlight?' hot':'')+'">'
-      +(p.highlight?'<div class="hot-label" data-tr="ÖNERİLEN" data-en="RECOMMENDED">'+(e?'RECOMMENDED':'ÖNERİLEN')+'</div>':'')
-      +'<span class="p-tag">'+esc(p.name)+'</span>'
-      +'<div class="p-kicker" data-tr="'+esc(tg.tr)+'" data-en="'+esc(tg.en||tg.tr)+'">'+esc(e?(tg.en||tg.tr):tg.tr)+'</div>'
-      +'<div class="p-mprice" style="margin:10px 0 4px;font-family:\'Space Grotesk\',sans-serif"><b style="font-size:2rem;line-height:1">'+money(p.monthly,sym)+'</b> <span style="font-size:.85rem;opacity:.7" data-tr="/ ay + KDV" data-en="/ month + VAT">'+(e?'/ month + VAT':'/ ay + KDV')+'</span></div>'
-      +'<div style="font-size:.78rem;opacity:.6;margin-bottom:6px" data-tr="Yıllık '+esc(money(p.yearly,sym))+' + KDV" data-en="Annual '+esc(money(p.yearly,sym))+' + VAT">'+(e?'Annual ':'Yıllık ')+money(p.yearly,sym)+(e?' + VAT':' + KDV')+'</div>'
-      +'<div class="p-divider"></div><ul class="p-list">'+li+'</ul>'
-      +'<button type="button" class="p-btn" onclick="startTrial()" data-tr="Denemeyi başlatın" data-en="Start the trial">'+(e?'Start the trial':'Denemeyi başlatın')+'</button></div>';
-  }
-  fetch(PORTAL+'/api/pricing',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
-    var plans=(d&&d.plans)||[];if(!plans.length)return;
-    var sym=d.symbol||'₺';
-    var grid=document.querySelector('#fiyat .price-grid');
-    if(grid){grid.innerHTML=plans.map(function(p){return card(p,sym);}).join('');grid.classList.add('n'+Math.min(plans.length,4));}
-    var fp=document.querySelector('#fiyat .from-price b');
-    if(fp&&d.fromMonthly!=null)fp.textContent=money(d.fromMonthly,sym);
-  }).catch(function(){});
-})();
-</script>
 <script>
 /* CliniPipes 5.0 landing: dil değişiminde ekran görüntüleri + demo açıklamaları */
 (function(){
