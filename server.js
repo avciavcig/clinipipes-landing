@@ -177,7 +177,7 @@ http.createServer(function(req,res){
             return jsonRes(res,200,{ok:true,mode:'manual',orderId:orderId,message:'Sipariş alındı. Ödeme onayı sonrası hesabınız açılacak.'},req,false);
           }
           if(!pr.ok){return jsonRes(res,502,{ok:false,error:pr.error||'provision_failed',orderId:orderId},req,false);}
-          return jsonRes(res,200,{ok:true,mode:'provisioned',orderId:orderId,clinicId:pr.clinicId,slug:pr.slug},req,false);
+          return jsonRes(res,200,{ok:true,mode:'provisioned',orderId:orderId,clinicId:pr.clinicId,slug:pr.slug,mailSent:pr.mailSent},req,false);
         });
       }catch(e){return jsonRes(res,400,{ok:false,error:'bad_request'},req,false);}
     });

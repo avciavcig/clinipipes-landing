@@ -252,7 +252,11 @@ function confirmPurchase() {
       buyNowMode = false, trialMode = false;
       closeCheckout();
       alert(res.data.mode === 'provisioned'
-        ? (lang === 'en' ? 'Account created! Check your email, then complete the 5-step setup wizard in the portal.' : 'Hesabınız oluşturuldu! E-postanızdaki giriş bilgileriyle portala girin ve 5 adımlı kurulum sihirbazını tamamlayın.')
+        ? (res.data.mailSent === false
+          ? (lang === 'en'
+            ? 'Your account was created, but we could not send the login email. Set your password at app.clinipipes.com/forgot-password, or contact info@nodustrategy.com.'
+            : 'Hesabınız oluşturuldu ancak giriş bilgileri e-postası gönderilemedi. app.clinipipes.com/forgot-password adresinden şifrenizi belirleyebilir ya da info@nodustrategy.com adresine yazabilirsiniz.')
+          : (lang === 'en' ? 'Account created! Check your email (including spam), then complete the 5-step setup wizard in the portal.' : 'Hesabınız oluşturuldu! E-postanızdaki (spam klasörü dahil) giriş bilgileriyle portala girin ve 5 adımlı kurulum sihirbazını tamamlayın.'))
         : (lang === 'en' ? 'Application received. We will contact you within 1 business day with onboarding and payment details.' : 'Başvurunuz alındı. Onboarding ve ödeme adımları için 1 iş günü içinde sizinle iletişime geçeceğiz.'));
       refreshCheckoutToken();
     })
