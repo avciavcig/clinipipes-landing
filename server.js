@@ -34,7 +34,7 @@ function jsonRes(res,status,data,req,admin){
 }
 function htmlRes(res,status,html,req,admin){
   auth.setSecurityHeaders(res,{admin:!!admin});
-  res.writeHead(status,{'Content-Type':'text/html; charset=utf-8'});
+  res.writeHead(status,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'});
   res.end(html);
 }
 
