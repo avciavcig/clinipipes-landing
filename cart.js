@@ -179,7 +179,7 @@ function openCheckout() {
   if (!keys.length) return;
   var rows = '', subtotal = 0;
   if (trialMode) {
-    rows = '<div class="row"><span>' + t('CliniPipes River · 14 gün ücretsiz deneme', 'CliniPipes River · 14-day free trial') + '</span><span>' + t('Ücretsiz', 'Free') + '</span></div>'
+    rows = '<div class="row"><span>' + t('CliniPipes Pro · 14 gün ücretsiz deneme', 'CliniPipes Pro · 14-day free trial') + '</span><span>' + t('Ücretsiz', 'Free') + '</span></div>'
       + '<div class="row tot"><span>' + t('Kredi kartı gerekmez', 'No credit card required') + '</span><span></span></div>';
     keys = [];
   }
@@ -545,8 +545,8 @@ function refreshIntroductoryUi(content) {
 var PORTAL_PRICING_URL = 'https://app.clinipipes.com/api/pricing';
 
 function loadPrices() {
-  /* v3.1: Landing fiyat göstermez ("aylık $69'dan başlayan fiyatlar").
-     Paketler (Flow / Stream / River) ve TL fiyatları portalda; satın alma uygulama içinden yapılır. */
+  /* v3.1: Landing fiyat göstermez ("aylık $69 + KDV'den başlayan fiyatlar").
+     Paketler (Core / Growth / Pro) ve TL fiyatları portalda; satın alma uygulama içinden yapılır. */
 }
 
 function loadDemoData() {
