@@ -54,7 +54,33 @@ function addToCart(key) {
   openCart();
 }
 
+// Satış anahtarı (sunucu /api/sales-status). Varsayılan kapalı: butonlar "Demo talep edin" olur.
+var salesIsOpen = false;
+function applySalesMode() {
+  document.querySelectorAll('[onclick="startTrial()"]').forEach(function (btn) {
+    if (!btn.hasAttribute('data-sale-tr')) {
+      btn.setAttribute('data-sale-tr', btn.getAttribute('data-tr') || btn.textContent);
+      btn.setAttribute('data-sale-en', btn.getAttribute('data-en') || btn.textContent);
+    }
+    var tr = salesIsOpen ? btn.getAttribute('data-sale-tr') : 'Demo talep edin';
+    var en = salesIsOpen ? btn.getAttribute('data-sale-en') : 'Request a demo';
+    btn.setAttribute('data-tr', tr);
+    btn.setAttribute('data-en', en);
+    btn.textContent = t(tr, en);
+  });
+}
+function requestDemo() {
+  var el = document.querySelector('[data-contact-mail]');
+  if (el && typeof openContactMail === 'function') openContactMail(null, el);
+}
+applySalesMode();
+fetch('/api/sales-status').then(function (r) { return r.json(); }).then(function (d) {
+  salesIsOpen = !!(d && d.open);
+  applySalesMode();
+}).catch(function () {});
+
 function startTrial() {
+  if (!salesIsOpen) { requestDemo(); return; }
   cart.starter = false;
   cart.pro = true;
   cart.setup = false;

@@ -3,6 +3,8 @@ const{createAdminAuth}=require('./lib/admin-auth');
 const pubSec=require('./lib/public-security');
 const ordersStore=require('./lib/orders-store');
 const{provisionClinic,isPortalIntegrationEnabled,getProvisioningMode}=require('./lib/portal-bridge');
+// Test aşamasında satış kapalı: deneme/satın alma butonları "Demo talep edin" olur. Açmak için SALES_OPEN=1
+function salesOpen(){return String(process.env.SALES_OPEN||'').trim()==='1';}
 const{getPlatformSyncInfo}=require('./lib/platform-sync');
 const{fetchPortalPlatformInfo}=require('./lib/portal-release');
 (function loadEnvFile(){
@@ -60,6 +62,10 @@ http.createServer(function(req,res){
     res.writeHead(404);res.end('Not found');return;
   }
 
+  if(url==='/api/sales-status'&&req.method==='GET'){
+    auth.setSecurityHeaders(res);
+    return jsonRes(res,200,{open:salesOpen()},req,false);
+  }
   if(url==='/api/checkout-token'&&req.method==='GET'){
     auth.setSecurityHeaders(res);
     var token=pubSec.createCheckoutToken();
@@ -67,6 +73,7 @@ http.createServer(function(req,res){
     return jsonRes(res,200,{token:token,expiresIn:1800,provisioningMode:getProvisioningMode(),iyzicoEnabled:iyzicoEnabled},req,false);
   }
   if(url==='/api/iyzico-start'&&req.method==='POST'){
+    if(!salesOpen()){auth.setSecurityHeaders(res);return jsonRes(res,503,{ok:false,error:'sales_closed'},req,false);}
     return auth.readBody(req,function(err,body){
       if(err){return jsonRes(res,413,{ok:false,error:'payload_too_large'},req,false);}
       var ip=pubSec.getClientIp(req);
@@ -124,6 +131,7 @@ http.createServer(function(req,res){
     });
   }
   if(url==='/api/checkout'&&req.method==='POST'){
+    if(!salesOpen()){auth.setSecurityHeaders(res);return jsonRes(res,503,{ok:false,error:'sales_closed'},req,false);}
     return auth.readBody(req,function(err,body){
       if(err){return jsonRes(res,413,{ok:false,error:'payload_too_large'},req,false);}
       var ip=pubSec.getClientIp(req);
