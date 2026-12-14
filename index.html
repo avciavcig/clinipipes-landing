@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>CliniPipes — Sağlık Turizmi Klinikleri İçin Hasta ve Satış Sistemi</title>
-<meta name="description" content="İlk mesajdan kliniğe gelişe, her hasta tek ekranda. Sağlık turizmi kliniklerine özel hasta takip sistemi: doktor değerlendirmesi, diş şeması, tedavi planı, WhatsApp ve Meta Lead Ads. 14 gün ücretsiz.">
+<meta name="description" content="İlk mesajdan kliniğe gelişe, her hasta tek ekranda. Sağlık turizmi kliniklerine özel hasta takip sistemi: doktor değerlendirmesi, diş şeması, tedavi planı, WhatsApp ve Meta Lead Ads.">
 <meta name="theme-color" content="#0B1B2B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2715%27 fill=%27%230D9488%27/%3E%3Cpath d=%27M43 19.5 A16 16 0 1 0 43 44.5%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%276.5%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2747.5%27 cy=%2732%27 r=%274.6%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -388,7 +388,7 @@ footer>p{font-size:.75rem;color:#94A3B8}
       <a href="#sss" data-tr="SSS" data-en="FAQ">SSS</a>
     </div>
     <button class="lang-btn" onclick="toggleLang()">EN</button>
-    <a href="#fiyat" class="btn btn-dark" data-tr="Ücretsiz deneme" data-en="Free trial">Ücretsiz deneme</a>
+    <a href="#fiyat" class="btn btn-dark" onclick="startTrial()" data-tr="Demo talep edin" data-en="Request a demo">Demo talep edin</a>
   </div>
 </nav>
 
@@ -399,10 +399,9 @@ footer>p{font-size:.75rem;color:#94A3B8}
       <h1 class="" data-tr="Uluslararası hasta sürecinizi&lt;br&gt;&lt;em&gt;uçtan uca yönetin.&lt;/em&gt;" data-en="Manage your international patient process&lt;br&gt;&lt;em&gt;end to end.&lt;/em&gt;">Uluslararası hasta sürecinizi<br><em>uçtan uca yönetin.</em></h1>
       <p class="lead" data-tr="Talepten kliniğe gelişe kadar tüm süreç tek sistemde." data-en="From enquiry to arrival at the clinic, one system.">Talepten kliniğe gelişe kadar tüm süreç tek sistemde.</p>
       <div class="acts">
-        <button type="button" class="btn btn-teal" onclick="startTrial()" data-tr="Ücretsiz deneme başlatın" data-en="Start a free trial">Ücretsiz deneme başlatın</button>
+        <button type="button" class="btn btn-teal" onclick="startTrial()" data-sale-tr="Ücretsiz deneme başlatın" data-sale-en="Start a free trial" data-tr="Demo talep edin" data-en="Request a demo">Demo talep edin</button>
         <a href="#urun" class="btn btn-line" data-tr="Ürünü inceleyin" data-en="Explore the product">Ürünü inceleyin</a>
       </div>
-      <div class="note" data-tr="14 gün · tüm özellikler · kredi kartı gerekmez" data-en="14 days · all features · no credit card required">14 gün · tüm özellikler · kredi kartı gerekmez</div>
       <div class="trust">
         <span><b>TR · EN</b><span data-tr="uygulama dili" data-en="app language">uygulama dili</span></span>
         <span><b>EN · TR · DE</b><span data-tr="hasta formu" data-en="patient form">hasta formu</span></span>
@@ -571,7 +570,7 @@ footer>p{font-size:.75rem;color:#94A3B8}
           <li data-tr="Meta / Google talepleri hasta formu bağlantısıyla" data-en="Meta / Google enquiries via the patient form link">Meta / Google talepleri hasta formu bağlantısıyla</li>
           <li data-tr="Manuel görev ve hatırlatma" data-en="Manual tasks and reminders">Manuel görev ve hatırlatma</li>
         </ul>
-        <button type="button" class="p-btn" onclick="startTrial()" data-tr="Denemeyi başlatın" data-en="Start the trial">Denemeyi başlatın</button>
+        <button type="button" class="p-btn" onclick="startTrial()" data-sale-tr="Denemeyi başlatın" data-sale-en="Start the trial" data-tr="Demo talep edin" data-en="Request a demo">Demo talep edin</button>
       </div>
       <div class="p-card plan5 hot">
         <div class="hot-label" data-tr="ÖNERİLEN" data-en="RECOMMENDED">ÖNERİLEN</div>
@@ -587,7 +586,7 @@ footer>p{font-size:.75rem;color:#94A3B8}
           <li data-tr="Takip planları ve ilk temas hedef süresi" data-en="Follow-up plans and first-contact target time">Takip planları ve ilk temas hedef süresi</li>
           <li data-tr="Ek koordinatör seçeneği" data-en="Additional coordinator option">Ek koordinatör seçeneği</li>
         </ul>
-        <button type="button" class="p-btn" onclick="startTrial()" data-tr="Denemeyi başlatın" data-en="Start the trial">Denemeyi başlatın</button>
+        <button type="button" class="p-btn" onclick="startTrial()" data-sale-tr="Denemeyi başlatın" data-sale-en="Start the trial" data-tr="Demo talep edin" data-en="Request a demo">Demo talep edin</button>
       </div>
       <div class="p-card plan5">
         <span class="p-tag">River</span>
@@ -602,12 +601,8 @@ footer>p{font-size:.75rem;color:#94A3B8}
           <li data-tr="Yapay zekâ ön görüşme asistanı (erken erişim)" data-en="AI pre-consultation assistant (early access)">Yapay zekâ ön görüşme asistanı (erken erişim)</li>
           <li data-tr="Ek koordinatör seçeneği" data-en="Additional coordinator option">Ek koordinatör seçeneği</li>
         </ul>
-        <button type="button" class="p-btn" onclick="startTrial()" data-tr="Denemeyi başlatın" data-en="Start the trial">Denemeyi başlatın</button>
+        <button type="button" class="p-btn" onclick="startTrial()" data-sale-tr="Denemeyi başlatın" data-sale-en="Start the trial" data-tr="Demo talep edin" data-en="Request a demo">Demo talep edin</button>
       </div>
-    </div>
-    <div class="trial-box reveal">
-      <p><b data-tr="14 günlük ücretsiz deneme." data-en="14-day free trial.">14 günlük ücretsiz deneme.</b> <span data-tr="Deneme süresince River paketinin tüm özellikleri açıktır; kredi kartı gerekmez. Süre sonunda size uygun paketle devam edersiniz." data-en="All River features are available during the trial; no credit card required. At the end, continue with the plan that suits you.">Deneme süresince River paketinin tüm özellikleri açıktır; kredi kartı gerekmez. Süre sonunda size uygun paketle devam edersiniz.</span></p>
-      <button type="button" class="btn btn-teal" onclick="startTrial()" data-tr="Deneme hesabı oluşturun" data-en="Create a trial account">Deneme hesabı oluşturun</button>
     </div>
     <div class="extra-row reveal">
       <div><b data-tr="Çok lokasyonlu klinik grupları" data-en="Multi-location clinic groups">Çok lokasyonlu klinik grupları</b><span data-tr="Birden fazla şube, özel kurulum ve entegrasyon ihtiyaçları için kurumsal teklif sunulur." data-en="Corporate proposals for multiple branches, custom onboarding and integration needs.">Birden fazla şube, özel kurulum ve entegrasyon ihtiyaçları için kurumsal teklif sunulur.</span></div>
@@ -625,10 +620,6 @@ footer>p{font-size:.75rem;color:#94A3B8}
       <h2 class="section-h" data-tr="Sık sorulan sorular" data-en="Frequently asked questions">Sık sorulan sorular</h2>
     </div>
     <div class="faq-list reveal">
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)" data-tr="Ücretsiz deneme nasıl işler?" data-en="How does the free trial work?">Ücretsiz deneme nasıl işler?</div>
-        <div class="faq-a" data-tr="14 gün boyunca River paketinin tüm özellikleri kredi kartı gerekmeden kullanılabilir. Hesap anında oluşturulur; deneme sonunda Flow, Stream veya River paketlerinden biriyle aynı hesap üzerinden devam edilir." data-en="All River features are available for 14 days without a credit card. The account is created instantly; at the end of the trial you continue on the same account with Flow, Stream or River.">14 gün boyunca River paketinin tüm özellikleri kredi kartı gerekmeden kullanılabilir. Hesap anında oluşturulur; deneme sonunda Flow, Stream veya River paketlerinden biriyle aynı hesap üzerinden devam edilir.</div>
-      </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)" data-tr="Flow, Stream ve River arasındaki farklar nelerdir?" data-en="What's the difference between Flow, Stream and River?">Flow, Stream ve River arasındaki farklar nelerdir?</div>
         <div class="faq-a" data-tr="Flow, temel hasta takibini sağlar: hasta listesi, WhatsApp, manuel tedavi planı ve görevler. Stream süreçleri otomatikleştirir: diş şeması, otomatik tedavi planı ve PDF çıktısı, Meta/Google taleplerinin otomatik aktarımı ve takip planları; 2 koordinatör içerir. River, satış ekibi ve pazarlama bütçesi yöneten klinikler içindir: pazarlama raporlaması, ekip performansı ve yapay zekâ asistanı; 4 koordinatör içerir." data-en="Flow provides core patient tracking: patient list, WhatsApp, manual treatment plans and tasks. Stream automates the process: dental chart, automatic treatment plan and PDF output, automatic Meta/Google enquiry import and follow-up plans, with 2 coordinators. River is for clinics managing a sales team and a marketing budget: marketing reporting, team performance and the AI assistant, with 4 coordinators.">Flow, temel hasta takibini sağlar: hasta listesi, WhatsApp, manuel tedavi planı ve görevler. Stream süreçleri otomatikleştirir: diş şeması, otomatik tedavi planı ve PDF çıktısı, Meta/Google taleplerinin otomatik aktarımı ve takip planları; 2 koordinatör içerir. River, satış ekibi ve pazarlama bütçesi yöneten klinikler içindir: pazarlama raporlaması, ekip performansı ve yapay zekâ asistanı; 4 koordinatör içerir.</div>
@@ -662,11 +653,11 @@ footer>p{font-size:.75rem;color:#94A3B8}
 <section class="cta-fin">
   <div class="wrap reveal">
     <div class="cta-box">
-      <div class="eyebrow" data-tr="Ücretsiz deneme" data-en="Free trial">Ücretsiz deneme</div>
+      <div class="eyebrow" data-tr="Canlı demo" data-en="Live demo">Canlı demo</div>
       <h2 class="section-h" data-tr="CliniPipes’ı kendi sürecinizde&lt;br&gt;&lt;em&gt;değerlendirin.&lt;/em&gt;" data-en="Evaluate CliniPipes&lt;br&gt;&lt;em&gt;within your own process.&lt;/em&gt;">CliniPipes’ı kendi sürecinizde<br><em>değerlendirin.</em></h2>
-      <p data-tr="14 günlük deneme süresince tüm özellikler açıktır ve kredi kartı gerekmez. Kurulum sürecinde ekibimiz destek sağlar." data-en="All features are available during the 14-day trial and no credit card is required. Our team supports you during setup.">14 günlük deneme süresince tüm özellikler açıktır ve kredi kartı gerekmez. Kurulum sürecinde ekibimiz destek sağlar.</p>
+      <p data-tr="Kliniğinizin kendi süreciyle canlı bir demo yapalım. Kurulum sürecinde ekibimiz destek sağlar." data-en="Let us run a live demo with your clinic’s own process. Our team supports you during setup.">Kliniğinizin kendi süreciyle canlı bir demo yapalım. Kurulum sürecinde ekibimiz destek sağlar.</p>
       <div class="acts">
-        <button type="button" class="btn btn-teal" onclick="startTrial()" data-tr="Deneme hesabı oluşturun" data-en="Create a trial account">Deneme hesabı oluşturun</button>
+        <button type="button" class="btn btn-teal" onclick="startTrial()" data-sale-tr="Deneme hesabı oluşturun" data-sale-en="Create a trial account" data-tr="Demo talep edin" data-en="Request a demo">Demo talep edin</button>
         <a href="#fiyat" class="btn btn-line" data-tr="Paketleri inceleyin" data-en="Review the plans">Paketleri inceleyin</a>
       </div>
     </div>
