@@ -3,8 +3,29 @@ const{createAdminAuth}=require('./lib/admin-auth');
 const pubSec=require('./lib/public-security');
 const ordersStore=require('./lib/orders-store');
 const{provisionClinic,isPortalIntegrationEnabled,getProvisioningMode}=require('./lib/portal-bridge');
-// Test aşamasında satış kapalı: deneme/satın alma butonları "Demo talep edin" olur. Açmak için SALES_OPEN=1
-function salesOpen(){return String(process.env.SALES_OPEN||'').trim()==='1';}
+// Satış anahtarı portalın Süper Admin → Sistem → Satış ayarından okunur (/api/pricing → salesOpen).
+// Kapalıyken deneme/satın alma butonları "Demo talep edin" olur. Portala ulaşılamazsa kapalı sayılır.
+var salesState={open:false,at:0};
+function refreshSalesState(){
+  var base=String(process.env.CLINIC_PORTAL_URL||process.env.PORTAL_URL||'').trim().replace(/\/$/,'');
+  if(!base){salesState={open:false,at:Date.now()};return Promise.resolve(false);}
+  return new Promise(function(resolve){
+    var lib=base.indexOf('https:')===0?https:http;
+    var req=lib.get(base+'/api/pricing',{timeout:5000},function(r){
+      var d='';r.on('data',function(c){d+=c;});
+      r.on('end',function(){
+        var open=false;try{open=r.statusCode===200&&JSON.parse(d).salesOpen===true;}catch(_){}
+        salesState={open:open,at:Date.now()};resolve(open);
+      });
+    });
+    req.on('timeout',function(){req.destroy();});
+    req.on('error',function(){salesState={open:false,at:Date.now()};resolve(false);});
+  });
+}
+function salesOpen(){return salesState.open;}
+function freshSalesOpen(){return Date.now()-salesState.at<60000?Promise.resolve(salesState.open):refreshSalesState();}
+refreshSalesState();
+setInterval(refreshSalesState,60000).unref();
 const{getPlatformSyncInfo}=require('./lib/platform-sync');
 const{fetchPortalPlatformInfo}=require('./lib/portal-release');
 (function loadEnvFile(){
@@ -64,7 +85,7 @@ http.createServer(function(req,res){
 
   if(url==='/api/sales-status'&&req.method==='GET'){
     auth.setSecurityHeaders(res);
-    return jsonRes(res,200,{open:salesOpen()},req,false);
+    return freshSalesOpen().then(function(open){jsonRes(res,200,{open:open},req,false);});
   }
   if(url==='/api/checkout-token'&&req.method==='GET'){
     auth.setSecurityHeaders(res);

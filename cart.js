@@ -57,6 +57,14 @@ function addToCart(key) {
 // Satış anahtarı (sunucu /api/sales-status). Varsayılan kapalı: butonlar "Demo talep edin" olur.
 var salesIsOpen = false;
 function applySalesMode() {
+  // data-sales="open"/"closed" bölümleri (deneme kutusu, SSS, notlar) CSS ile gösterilir/gizlenir
+  document.body.classList.toggle('sales-open', salesIsOpen);
+  var meta = document.querySelector('meta[name="description"]');
+  if (meta) {
+    if (!meta.hasAttribute('data-base')) meta.setAttribute('data-base', meta.getAttribute('content') || '');
+    var base = meta.getAttribute('data-base');
+    meta.setAttribute('content', salesIsOpen ? base + ' 14 gün ücretsiz.' : base);
+  }
   document.querySelectorAll('[onclick="startTrial()"]').forEach(function (btn) {
     if (!btn.hasAttribute('data-sale-tr')) {
       btn.setAttribute('data-sale-tr', btn.getAttribute('data-tr') || btn.textContent);
