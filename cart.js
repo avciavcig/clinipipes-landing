@@ -545,8 +545,13 @@ function refreshIntroductoryUi(content) {
 var PORTAL_PRICING_URL = 'https://app.clinipipes.com/api/pricing';
 
 function loadPrices() {
-  /* v3.1: Landing fiyat göstermez ("aylık $69 + KDV'den başlayan fiyatlar").
-     Paketler (Core / Growth / Pro) ve TL fiyatları portalda; satın alma uygulama içinden yapılır. */
+  /* "Aylık X + KDV'den başlayan fiyatlar": en düşük paket fiyatı portaldan (Süper Admin → Paketler) gelir.
+     Portala ulaşılamazsa sayfadaki varsayılan ($69) kalır. */
+  fetch(PORTAL_PRICING_URL).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || d.fromMonthly == null) return;
+    var b = document.querySelector('.from-price b');
+    if (b) b.textContent = (d.symbol || '$') + Number(d.fromMonthly).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+  }).catch(function () {});
 }
 
 function loadDemoData() {
